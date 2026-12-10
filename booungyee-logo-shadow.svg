@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 660 160" role="img" aria-label="부엉이덕후상사"><title>부엉이덕후상사</title><defs><filter id="shadow" filterUnits="userSpaceOnUse" x="0" y="0" width="660" height="160" color-interpolation-filters="sRGB"><feDropShadow dx="2" dy="6" stdDeviation="5" flood-color="#352119" flood-opacity=".36"/></filter></defs><g filter="url(#shadow)"><g transform="translate(12 16)">
+  <path fill="#ed6926" d="M10 15q0-4 4-3l24 10q26-8 52 0l24-10q4-1 4 3v52q0 29-29 40l-25 10-25-10Q10 96 10 67Z"/>
+  <path fill="#fff9e9" d="M20 47q15-20 38-6l6 5 6-5q23-14 38 6-1 25-25 25-12 0-19-10-7 10-19 10-24 0-25-25Z"/>
+  <g fill="#242823"><circle cx="46" cy="53" r="10"/><circle cx="82" cy="53" r="10"/><path d="m52 72 12 15 12-15Z"/></g>
+  <path d="M42 90h8m10 0h8m10 0h8" stroke="#fff9e9" stroke-width="4" stroke-linecap="round"/>
+
+</g><g fill="#242823" font-family="Malgun Gothic, Apple SD Gothic Neo, sans-serif"><text x="154" y="86" font-size="62" font-weight="900" letter-spacing="-4">부엉이덕후상사</text><text x="159" y="120" font-family="Arial,sans-serif" font-weight="700" font-size="19" letter-spacing="4">BOOUNGYEE COMPANY</text></g></g></svg>
