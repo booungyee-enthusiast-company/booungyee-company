@@ -14,3 +14,11 @@
 .shop-shots figcaption{font-size:.85rem;text-align:center;margin-top:10px}
 @media(max-width:900px){#shopsearch{grid-template-columns:1fr;gap:18px}.shop-shots{max-width:590px;margin:auto}}
 @media(max-width:520px){.shop-shots{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;margin:0;padding:4px 4px 8px}.shop-shots figure{flex:0 0 67%;scroll-snap-align:center}.shop-shots a{box-shadow:none}#shopsearch{scroll-margin-top:156px}}
+
+.shop-deck{grid-column:1/-1;min-width:0}
+.shop-deck summary{cursor:pointer;text-align:center;background:#19483d;color:white;border-radius:14px;padding:15px;font-weight:bold}
+.shop-deck>div{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,380px),1fr));gap:16px}
+.shop-deck a{background:white;color:#15392f;overflow:hidden;border-radius:14px;text-decoration:none}
+.shop-deck img{width:100%;height:auto;display:block}
+.shop-deck span{display:block;padding:12px 16px;font-size:15px}
+.shop-deck a:hover,.shop-deck summary:hover{outline:3px solid #53ac90}
