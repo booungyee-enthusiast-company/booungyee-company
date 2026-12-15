@@ -1,0 +1,92 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>취업지원 · 부엉이덕후상사</title>
+<link rel="icon" href="owl-mark.svg"><link rel="stylesheet" href="style.css">
+<style>
+.office{padding-block:3rem 5rem}.office h1{margin:.3em 0;font-size:clamp(2.8rem,7vw,5.2rem)}.office h2{font-size:1.65rem;margin:0 0 1rem}
+.office-grid{margin-top:2rem;display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);align-items:start;gap:1.5rem}
+.sheet{padding:clamp(1rem,3vw,2rem);background:#fff9f1;border:1px solid #dbb89b;border-top:5px solid #c1541b;border-radius:4px}
+.office label{display:grid;gap:.3rem;margin:1rem 0;font-weight:bold}.office :is(input,textarea,select){font:inherit;color:#32291f;background:white;padding:.65rem;border:1px solid #987e6d;border-radius:4px;width:100%}.office textarea{resize:vertical}
+.office button{font:inherit;font-weight:bold;color:white;background:#853909;border:0;border-radius:5px;padding:.65rem 1.1rem;cursor:pointer}.office button.secondary{background:#f5e5d4;color:#482e1d}
+.office ol{padding-left:1.4em}.office .question{font-size:1.35rem;font-weight:bold;margin:.6em 0}.office .actions{display:flex;gap:.5rem;flex-wrap:wrap}.office dd{margin:0 0 1em;white-space:pre-wrap;overflow-wrap:anywhere}
+.office svg{display:block;width:100%;background:#ece8d9;border:1px solid #c4bdac;border-radius:.25rem}.office svg text{font:600 14px sans-serif;fill:#343932}.office address{font-style:normal;font-weight:bold;margin:.8rem 0 .3rem}
+@media(max-width:760px){.office-grid{grid-template-columns:1fr}}
+</style></head><body>
+<header><div class="wrap bar"><a href="index.html" aria-label="부엉이덕후상사 홈"><img class="brand" src="booungyee-logo-hu-shadow.svg" alt="부엉이덕후상사"></a><nav aria-label="주요 메뉴"><a href="about.html">상사 소개</a><a href="gallery.html">채널 아트</a><a href="projects.html">프로젝트</a><a href="board.html">게시판</a><a href="brand.html">자료실</a><a href="interview.html" aria-current="page">취업지원</a></nav></div></header>
+<main class="wrap office">
+<p class="notice">가상 회사 · 프로젝트 참여</p><h1>취업지원</h1>
+<section class="sheet" aria-labelledby="application-title"><h2 id="application-title">이력서와 서면 면접서</h2>
+<p>부엉이덕후상사의 창작 프로젝트에 참여하고 싶은 분을 위한 양식입니다. 지원 분야와 경험을 적고, 두 번째 장의 질문 세 가지에 답해 주세요. <strong>별도 면접은 진행하지 않습니다.</strong></p>
+<p><a href="owl-resume.zip" download>이력서와 면접서 전체 받기 (ZIP)</a> · <a href="owl-resume.pdf" download>인쇄용 PDF</a> · <a href="owl-resume.docx" download>편집용 DOCX</a> · <a href="owl-resume.odt" download>편집용 ODT</a></p>
+<p><strong>접수처 준비 중</strong> · 지금은 양식을 내려받아 작성할 수 있습니다.</p></section>
+<section class="sheet" aria-labelledby="labor-info" style="margin-top:1.5rem">
+<h2 id="labor-info">취업 전 알아둘 근로기준법</h2>
+<p>임금 지급은 제43조, 연차 유급휴가는 제60조, 출산전후휴가는 제74조에서 확인할 수 있어요.</p>
+<p><a href="https://www.law.go.kr/법령/근로기준법">근로기준법 원문 보기 ↗</a> · <a href="staff-policy.html">부엉이덕후상사 직원 생활규정 보기 →</a></p>
+</section>
+<div class="office-grid"><section class="sheet" aria-label="이력서와 면접">
+<form id="resume"><h2>연습용 이력서</h2>
+<p>별명과 가상 경험으로 작성해도 좋아요. 작성한 내용은 이 화면에서만 사용하며 새로고침하면 지워져요.</p>
+<label>지원자 별명<input id="nickname" required maxlength="24" autocomplete="off" placeholder="예: 밤부엉"></label>
+<label>지원 분야<select id="team"><option>테크 리뷰팀</option><option>채널 아트팀</option><option>타건실 개발팀</option><option>범죄 예방 체험관 개발자</option><option>기타 개발자</option></select></label>
+<label>해 본 일 또는 좋아하는 일<textarea id="experience" rows="3" required maxlength="800" placeholder="예: 같은 키보드로 친구 세 명의 타건 소리를 녹음했어요."></textarea></label>
+<label>팀에서 해 보고 싶은 일<textarea id="plan" rows="2" required maxlength="500"></textarea></label>
+<button>모의 면접 연습 시작 →</button></form>
+<section id="session" hidden><h2 tabindex="-1" id="stage">모의 면접</h2><p id="candidate"></p>
+<details><summary>내 이력서 보기</summary><dl><dt>경험</dt><dd id="cvExperience"></dd><dt>해 보고 싶은 일</dt><dd id="cvPlan"></dd></dl></details>
+<form id="reply"><p id="question" class="question"></p><label>내 답변<textarea id="answer" rows="4" required maxlength="1500" aria-describedby="question"></textarea></label>
+<div class="actions"><button id="forward">다음 질문</button><button type="button" class="secondary" id="back">이전</button></div></form>
+<div id="review" hidden><dl id="answers"></dl><button id="again" class="secondary">이력서로 돌아가기</button></div></section></section>
+<aside class="sheet"><h2>모의 면접 연습 방법</h2>
+<ol><li>이력서에 쓴 경험 하나를 골라 자신을 소개해요.</li><li>지원 팀의 과제를 읽고, 무엇부터 할지 말해요.</li><li>해 보고 싶은 일과 첫걸음을 적고 답변을 돌아봐요.</li></ol>
+<h2>면접장 약도</h2>
+<svg viewBox="0 0 400 240" role="img" aria-label="가상 약도. 솔깃역 2번 출구에서 부엉솔길을 따라 오른쪽으로 가다가 달깃공원 앞에서 왼쪽으로 꺾으면 올빼미빌딩입니다.">
+<defs><pattern id="blocks" width="54" height="44" patternUnits="userSpaceOnUse"><rect x="4" y="5" width="20" height="29" rx="2" fill="#d3ccba"/><rect x="28" y="8" width="19" height="25" rx="2" fill="#d9d1c2"/></pattern></defs>
+<rect width="400" height="240" fill="url(#blocks)"/><path d="M-10 62L410 30M114 -10L98 249M340 -10L370 250" fill="none" stroke="#fff9ed" stroke-width="13"/>
+<rect x="260" y="90" width="85" height="57" rx="14" fill="#bed0a7"/><text x="275" y="124">달깃공원</text>
+<path d="M0 175H400 M240 10V240" stroke="#cec5b2" stroke-width="36"/><path d="M0 175H400 M240 10V240" stroke="#fff9e8" stroke-width="32"/>
+<text x="129" y="205">부엉솔길</text><path d="M52 175H240V76" fill="none" stroke="#b64512" stroke-dasharray="6 4" stroke-width="4"/>
+<circle cx="52" cy="175" r="7" fill="#345744"/><rect x="10" y="135" width="105" height="27" rx="4" fill="#faf7ef"/><text x="18" y="154">솔깃역 2번 출구</text>
+<path d="M240 81s-14-15-14-23a14 14 0 0 1 28 0c0 8-14 23-14 23" fill="#b6430b"/><circle cx="240" cy="58" r="5" fill="white"/>
+<rect x="253" y="43" width="91" height="27" rx="4" fill="#fff4da"/><text x="261" y="62">올빼미빌딩</text>
+<rect x="6" y="6" width="82" height="25" rx="3" fill="#fffaf0"/><text x="16" y="24">가상 약도</text></svg>
+<address>서울특별시 관악구 부엉솔길 18, 올빼미빌딩 3층</address>
+<p>관악구를 배경으로 지어낸 도로명·역·건물이에요. 이 약도는 모의 면접 체험용이에요.</p>
+</aside></div></main>
+<footer><div class="wrap">부엉이덕후상사 · 창작을 위한 가상 회사　<a href="staff-policy.html">직원 생활규정</a></div></footer>
+<script>
+const el=id=>document.getElementById(id);
+const tasks={'테크 리뷰팀':'새 키보드를 하루 동안 써 볼 수 있다면, 어떤 기능을 어떻게 비교해 보고 싶나요?','채널 아트팀':'작은 휴대폰 화면에서도 부엉이 캐릭터가 눈에 띄게 하려면 무엇을 바꿔 볼까요?','타건실 개발팀':'처음 온 사람이 다음 글쇠를 찾기 어렵다고 해요. 무엇을 먼저 확인할까요?'};
+tasks['범죄 예방 체험관 개발자']='수상한 문자를 받은 이용자가 체험을 마친 뒤 위험 신호 하나를 기억하도록 어떤 장면을 만들고 싶나요?';
+tasks['기타 개발자']='부엉이덕후상사에 새로 만들고 싶은 기능은 무엇인가요? 첫 버전에서 누가 무엇을 할 수 있게 될지 설명해 주세요.';
+let questions=[],responses=[],step=0;
+function showQuestion(){
+  el('stage').textContent='모의 면접 · '+(step+1)+' / '+questions.length;
+  el('question').textContent=questions[step];
+  el('answer').value=responses[step]||'';
+  el('forward').textContent=step===questions.length-1?'답변 돌아보기':'다음 질문';
+  el('back').textContent=step?'이전 질문':'이력서 수정';
+  el('answer').focus();
+}
+function editResume(){el('session').hidden=true;el('resume').hidden=false;el('nickname').focus()}
+el('resume').onsubmit=e=>{
+  e.preventDefault();
+  questions=['이력서에 적은 경험에서 직접 한 일을 중심으로 자신을 소개해 주세요.',tasks[el('team').value],'팀에서 해 보고 싶은 일을 시작한다면, 첫날 어떤 작은 결과물을 만들어 볼까요?'];
+  responses=[];step=0;
+  el('candidate').textContent=el('nickname').value+' · '+el('team').value;
+  el('cvExperience').textContent=el('experience').value;el('cvPlan').textContent=el('plan').value;
+  el('resume').hidden=true;el('session').hidden=false;el('review').hidden=true;el('reply').hidden=false;showQuestion();
+};
+el('back').onclick=()=>{responses[step]=el('answer').value;if(step){step--;showQuestion()}else editResume()};
+el('reply').onsubmit=e=>{
+  e.preventDefault();responses[step]=el('answer').value;
+  if(step+1<questions.length){step++;showQuestion();return}
+  el('reply').hidden=true;el('stage').textContent='면접을 마쳤어요';el('review').hidden=false;
+  const list=el('answers');list.replaceChildren();
+  questions.forEach((q,i)=>{const dt=document.createElement('dt'),dd=document.createElement('dd');dt.textContent=q;dd.textContent=responses[i];list.append(dt,dd)});
+  el('stage').focus();
+};
+el('again').onclick=editResume;
+</script></body></html>

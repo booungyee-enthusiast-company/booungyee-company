@@ -1,0 +1,66 @@
+.profile-hero { background: #32241f; color: #fff0df; }
+.profile-hero .identity { padding-block: clamp(36px, 6vw, 82px); }
+.profile-hero .page-title { font-size: clamp(3.6rem, 8vw, 7rem); color: inherit; margin: 0 0 18px; line-height: .99; }
+.profile-hero .identity p { color: #f3dfcf; max-width: 43ch; }
+.profile-hero .identity .notice { color: #482713; background: #ffc18e; }
+.profile-hero .identity figure { background: #fff3de; border: 0; border-radius: 48% 48% 12px 12px; overflow: hidden; padding: 0; box-shadow: 7px 7px #f07931; }
+.profile-hero .identity img { height: clamp(220px, 31vw, 400px); object-fit: contain; }
+.profile-hero a { color: #ffb980; }
+.profile-links { display: flex; flex-wrap: wrap; gap: 12px 26px; padding-block: 18px; border-bottom: 1px solid #d2ad91; }
+.profile-links a { text-decoration: none; }
+.profile-links a:hover { text-decoration: underline; }
+#teams dl { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 16px; margin: 24px 0; }
+#teams dl > div { background: #fffbf4; border-top: 3px solid #e76d26; padding: 22px; }
+#teams dl > div:first-child { grid-column: 1 / -1; background: #462e22; color: #fff2e0; }
+#teams dt { font-size: 1.3rem; }
+#teams dd { margin: 8px 0 0; max-width: 72ch; }
+#history { border-top: 1px solid #c9a990; }
+section#team-policy { border-top: 4px solid #ab4719; }
+.policy-row { display: grid; grid-template-columns: minmax(155px,1fr) 2fr; gap: 22px; padding: 18px 0; border-bottom: 1px solid #d8bfa9; }
+.policy-row h3, .policy-row p { margin: 0; }
+#team-policy details { margin-top: 20px; }
+@media(max-width:660px) {
+  #teams dl, .policy-row { grid-template-columns: 1fr; }
+  .policy-row { gap: 8px; }
+  .profile-hero .identity figure { width: min(95%, 360px); margin: auto; }
+}
+
+.history-years, .history-years ul { list-style: none; margin: 0; padding: 0; }
+.history-years { border-top: 3px solid #402a20; }
+.history-years > li { display: grid; grid-template-columns: minmax(90px, 18%) 1fr; }
+.history-years h3 { color: #923912; font-size: clamp(1.7rem, 4vw, 3.5rem); line-height: 1; margin: 24px 0; letter-spacing: -.05em; }
+.history-years ul { position: relative; border-left: 2px solid #dba984; padding: 14px 0 20px clamp(18px, 4vw, 50px); }
+.history-years ul::before { content: ""; position: absolute; top: 30px; left: -7px; width: 12px; height: 12px; border-radius: 50%; background: #b74711; box-shadow: 0 0 0 4px #fff0e3; }
+.history-years ul li { display: flex; gap: 18px; align-items: center; padding: 12px 0; border-bottom: 1px solid #ddc4ad; overflow-wrap: anywhere; }
+.history-years li img { flex: none; width: 72px; height: 72px; object-fit: contain; background: #fff8ed; border-radius: 8px; }
+.history-years time { color: #713619; font-variant-numeric: tabular-nums; }
+.history-years li p { margin: 4px 0 0; }
+@media(max-width: 600px) {
+  .history-years > li { grid-template-columns: 64px minmax(0,1fr); }
+  .history-years ul li { gap: 9px; }
+  .history-years li img { width: 44px; height: 44px; }
+}
+
+.history-cover {
+  display: grid;
+  grid-template-columns: 1fr minmax(220px, 42%);
+  align-items: center;
+  gap: clamp(20px, 5vw, 68px);
+  padding: clamp(24px, 5vw, 60px);
+  background: #33251f;
+  color: #fff2df;
+  border-left: 7px solid #ff8a3d;
+}
+.history-cover h2 { color: inherit; font-size: clamp(2.4rem, 6vw, 5rem); margin-bottom: 16px; }
+.history-cover p { max-width: 37ch; line-height: 1.7; }
+.history-cover figure { margin: 0; }
+.history-cover img { display: block; width: 100%; height: auto; }
+.year-index { display: flex; flex-wrap: wrap; justify-content: flex-start; gap: 6px; padding: 18px 0; }
+.year-index a { padding: 6px 13px; border: 1px solid #bb967c; border-radius: 20px; color: #532f1d; background: #fff8ef; }
+.year-index a:hover, .year-index a:focus-visible { background: #492e20; color: white; }
+.history-years > li:target h3 { color: #743313; text-decoration: underline; text-decoration-color: #df722e; text-underline-offset: .15em; }
+@media(max-width: 600px) {
+  .history-cover { grid-template-columns: 1fr; }
+}
+
+.rule-kind {display:block;font-size:.8rem;color:#74503a;font-weight:normal;margin-top:.3rem}
