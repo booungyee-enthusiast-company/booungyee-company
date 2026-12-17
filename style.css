@@ -59,3 +59,5 @@ body{min-height:100vh;display:flex;flex-direction:column}main{flex:1}.page-title
 .channel-directory a:is(:hover,:focus-visible) strong{text-decoration:underline}
 .channel-directory small,.channel-directory span{font-size:.83rem;color:#71462d}
 .card-library{padding-block:1rem 4rem}.card-pair{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,235px),1fr));gap:24px;max-width:760px}.card-pair figure{margin:0}.card-pair img{display:block;width:100%;height:auto}.card-pair figcaption{padding:.8rem 0}
+
+.business-cards .card-pair img{background:repeating-conic-gradient(#e8e9ee 0% 25%,#f7f7fa 0% 50%) 0 0 / 20px 20px;border-radius:12px}
