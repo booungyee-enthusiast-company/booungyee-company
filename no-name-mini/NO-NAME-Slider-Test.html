@@ -11,10 +11,11 @@ function point(e){const z=canvas.getBoundingClientRect();return{x:(e.clientX-z.l
 function begin(){let px=Math.round(canvas.clientWidth*(devicePixelRatio||1));if(canvas.width!==px||canvas.height!==px){canvas.width=px;canvas.height=px;}ctx.setTransform(px/2,0,0,px/2,px/2,px/2);ctx.clearRect(-1,-1,2,2);}
 const levels=[.88,.79,.36],xs=[-.43,0,.43];let drag=null,lastStep=0;
 function track(x,y1,y2){ctx.strokeStyle='#83e632';ctx.lineWidth=.023;ctx.lineCap='round';ctx.beginPath();ctx.moveTo(x,y1);ctx.lineTo(x,y2);ctx.stroke();}
-function knob(x,y){circle(x,y,.082,'#ff6508');ctx.strokeStyle='#95ee38';ctx.lineWidth=.028;ctx.beginPath();ctx.arc(x,y,.082,0,TAU);ctx.stroke();ctx.lineWidth=.018;ctx.beginPath();ctx.moveTo(x-.043,y);ctx.lineTo(x+.043,y);ctx.stroke();}
+function knob(x,y){ctx.strokeStyle='#95ee38';ctx.lineWidth=.028;ctx.beginPath();ctx.arc(x,y,.082,0,TAU);ctx.stroke();}
 function frame(){begin();circle(0,0,1,'#ff6508');for(let i=0;i<3;i++){let x=xs[i],y=.62-levels[i]*1.24;track(x,-.62,.62);knob(x,y);}requestAnimationFrame(frame);}
 function update(p){let i=drag.i,v=clamp((.61-p.y)/1.22,0,1);if(Math.round(v*20)!==Math.round(levels[i]*20)&&performance.now()-lastStep>25){lastStep=performance.now();sound(220+v*500,.42,.065,.18);buzz(8);}levels[i]=v;}
 canvas.addEventListener('pointerdown',e=>{let p=point(e),i=xs.map(x=>Math.abs(x-p.x)).indexOf(Math.min(...xs.map(x=>Math.abs(x-p.x))));if(Math.abs(p.x-xs[i])>.20)return;unlock();canvas.setPointerCapture(e.pointerId);drag={id:e.pointerId,i};update(p);});canvas.addEventListener('pointermove',e=>{if(drag?.id===e.pointerId)update(point(e));});function end(e){if(drag?.id===e.pointerId)drag=null;}canvas.addEventListener('pointerup',end);canvas.addEventListener('pointercancel',end);requestAnimationFrame(frame);
 </script></body></html>
+
 
 
