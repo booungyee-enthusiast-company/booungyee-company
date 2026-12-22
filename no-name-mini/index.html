@@ -1,0 +1,96 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>NO NAME MINI · 통합 테스트</title>
+<style>
+*{box-sizing:border-box}
+:root{color-scheme:dark;font-family:Arial,"Malgun Gothic",sans-serif;background:#11161c;color:#f1f4f7}
+body{margin:0;min-height:100vh;background:radial-gradient(ellipse at 55% 30%,#26353e,#11161c 75%)}
+main{max-width:1120px;margin:auto;padding:32px 24px;display:grid;grid-template-columns:250px minmax(0,1fr);gap:28px}
+header{grid-column:1/-1;display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid #3b4651;padding-bottom:18px}
+h1{margin:0;font-size:24px;letter-spacing:.15em}header small{display:block;margin-top:8px;color:#abb7c6}
+aside{align-self:start;display:grid;gap:8px}
+button{font:inherit;color:inherit;cursor:pointer;border:1px solid #414d59;background:#202932;border-radius:11px;padding:12px 14px;text-align:left}
+button:hover{background:#303e4b}button:focus-visible{outline:2px solid #b9e5b3;outline-offset:2px}
+button[aria-current="true"]{background:#dbe6ed;color:#18232b;border-color:#e8f4ff;font-weight:bold}
+.toy{display:flex;align-items:center;gap:12px}
+.dot{width:11px;height:11px;border-radius:50%;background:var(--accent);flex:none;box-shadow:0 0 12px color-mix(in srgb,var(--accent),transparent 65%)}
+.controls{display:flex;gap:8px;justify-content:center;margin-bottom:12px}
+.controls button{text-align:center;min-width:85px}
+.stage{min-width:0;align-self:start}
+iframe{width:100%;height:min(760px,84vh);min-height:560px;border:1px solid #46535f;border-radius:20px;background:#12161c;display:block}
+.ai{display:grid;min-height:560px;place-items:center;border:1px solid #46535f;border-radius:20px;background:#161d24;text-align:center;padding:24px}
+.ai[hidden],iframe[hidden]{display:none}
+.ai-circle{width:min(65vw,300px);aspect-ratio:1;border-radius:50%;border:12px solid #444e58;background:#0d1014;display:grid;place-items:center;margin:auto;box-shadow:0 18px 35px #0008;color:#c6d2df}
+.ai-circle span{font-size:38px;letter-spacing:.12em;font-weight:bold}
+.ai p{color:#aebbc8;line-height:1.7}
+@media(max-width:720px){
+main{display:flex;flex-direction:column;padding:16px 12px;gap:14px}
+header{order:0;padding-bottom:12px}h1{font-size:20px}
+.stage{order:1;width:100%}aside{order:2;width:100%;grid-template-columns:repeat(3,minmax(0,1fr))}
+.toy{padding:10px 8px;font-size:13px;gap:6px}
+iframe{height:610px;min-height:0}.ai{min-height:450px}
+}
+</style>
+</head>
+<body>
+<main>
+<header><div><h1>NO NAME MINI</h1><small>이름이 없다 · 통합 테스트</small></div><small id="count"></small></header>
+<aside id="menu" aria-label="피젯 선택"></aside>
+<section class="stage">
+<div class="controls"><button id="prev" aria-label="이전 기능">◀ 이전</button><button id="next" aria-label="다음 기능">다음 ▶</button></div>
+<iframe id="toyFrame" title="피젯 테스트" allow="autoplay; accelerometer; gyroscope; microphone"></iframe>
+<section class="ai" id="ai" hidden><div><div class="ai-circle"><span>AI</span></div><h2>AI 연동 준비</h2><p>ChatGPT 연결 기능은 추후 연결됩니다.</p></div></section>
+</section>
+</main>
+<script>
+const toys=[
+ ['뽁뽁이','Bubble','#47a9f1'],
+ ['스피너','Spinner','#f3cd42'],
+ ['탁구','TableTennis','#87b977'],
+ ['당구','Billiards','#199d69'],
+ ['지퍼','Zipper','#e23750'],
+ ['유리 깨기','Glass','#c9d5e2'],
+ ['모모','Face','#f3a9bc'],
+ ['키캡','Keycap','#c7a4fa'],
+ ['스프링','Spring','#c6cdd5'],
+ ['공 튕기기','BouncingBall','#75b4ed'],
+ ['음식 썰기','Food','#9ad36b'],
+ ['기타','Guitar','#f58a31'],
+ ['원형 미로','Maze','#ed5660'],
+ ['뉴턴의 요람','Cradle','#bcc8d4'],
+ ['물 휘젓기','Water','#43c7aa'],
+ ['도르래','Pulley','#9fb2c0'],
+ ['높이 조절','Slider','#b7eb5a'],
+ ['전원 스위치','Switch','#71bd83'],
+ ['AI 연동',null,'#d6d6f5']
+];
+const menu=document.getElementById('menu'),frame=document.getElementById('toyFrame'),ai=document.getElementById('ai');
+let active=-1;
+const buttons=toys.map(([label,id,color],index)=>{
+ const button=document.createElement('button');
+ button.className='toy';
+ const dot=document.createElement('span');dot.className='dot';dot.style.setProperty('--accent',color);
+ button.append(dot,document.createTextNode(label));
+ button.addEventListener('click',()=>select(index));
+ menu.append(button);return button;
+});
+function select(index){
+ index=(index+toys.length)%toys.length;
+ if(index===active)return;
+ active=index;
+ const [label,id]=toys[index];
+ buttons.forEach((button,i)=>button.setAttribute('aria-current',String(i===index)));
+ frame.hidden=!id;ai.hidden=!!id;
+ frame.title=label;
+ frame.src=id?'NO-NAME-'+id+'-Test.html':'about:blank';
+ document.getElementById('count').textContent=(index+1)+' / '+toys.length;
+}
+document.getElementById('prev').onclick=()=>select(active-1);
+document.getElementById('next').onclick=()=>select(active+1);
+select(0);
+</script>
+</body>
+</html>
