@@ -76,7 +76,7 @@ function installOwlFlag(photo) {
   const flag = document.createElement('canvas');
   flag.className = 'owl-flag';
   flag.setAttribute('aria-hidden','true');
-  const x = 819, y = 148, width = 124, height = 166;
+  const x = 818, y = 148, width = 124, height = 166;
   flag.width = width;
   flag.height = height;
   const ctx = flag.getContext('2d');
@@ -92,21 +92,24 @@ function installOwlFlag(photo) {
   const sky = ctx.createImageData(width,height);
   sky.data.set(pixels.data);
   for (let i=3;i<pixels.data.length;i+=4) pixels.data[i]=0;
-  for (let row=14;row<98;row++) {
+  // Erase the entire printed silhouette, including its antialiased fringe.
+  // Feather only the outer sky margin, independently of the fabric mask.
+  for (let row=21;row<=94;row++) {
     const offset=row*width*4;
-    let left=0, right=105;
-    while (left<right && pixels.data[offset+left*4]>185) left++;
-    while (right>=left && pixels.data[offset+right*4]>185) right--;
-    if (left>right) continue;
-    for (let col=left;col<=right;col++) {
+    for(let col=0;col<=110;col++) {
       const p=offset+col*4;
-      const edge=Math.min(col-left,right-col);
-      const blend=Math.min(1,edge/2);
-      for (let c=0;c<3;c++) {
+      const opacity=Math.min(1,(110-col)/8,(row-21)/4,(94-row)/4);
+      for(let c=0;c<3;c++) {
         const ambient=pixels.data[offset+112*4+c];
-        sky.data[p+c]=ambient*blend+pixels.data[p+c]*(1-blend);
+        sky.data[p+c]+=opacity*(ambient-pixels.data[p+c]);
       }
-      pixels.data[p+3]=255*blend;
+    }
+    let left=0, right=105;
+    while (left<=right && pixels.data[offset+left*4]>185) left++;
+    while (right>=left && pixels.data[offset+right*4]>185) right--;
+    for (let col=left;col<=right;col++) {
+      pixels.data[offset+col*4+3]=Math.min(255,4*(250-pixels.data[offset+col*4]));
+      if (col>left+1 && col<right-1) pixels.data[offset+col*4+3]=255;
     }
   }
   fabric.putImageData(pixels,0,0);
