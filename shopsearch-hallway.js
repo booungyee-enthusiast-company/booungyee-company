@@ -1,18 +1,11 @@
 (() => {
   const audio = document.getElementById('hallway');
   const bell = document.getElementById('school-bell');
-  const toggle = document.getElementById('hall-toggle');
   const normalVolume = 0.23;
   const interval = 10 * 60 * 1000;
   let timer;
   audio.volume = normalVolume;
   bell.volume = 0.35;
-  toggle.hidden = false;
-
-  function update() {
-    toggle.textContent = audio.paused ? '학교 소리 켜기' : '학교 소리 끄기';
-    toggle.setAttribute('aria-pressed', String(!audio.paused));
-  }
   function restore() {
     audio.volume = normalVolume;
   }
@@ -28,7 +21,6 @@
   bell.addEventListener('playing', () => { audio.volume = 0.06; });
   for (const event of ['ended','pause','error']) bell.addEventListener(event, restore);
   audio.addEventListener('playing', () => {
-    update();
     if (timer === undefined) timer = setInterval(ring, interval);
   });
   function stopBell() {
@@ -36,7 +28,6 @@
     timer = undefined;
     bell.pause();
     restore();
-    update();
   }
   audio.addEventListener('pause', stopBell);
   audio.addEventListener('error', stopBell);
@@ -45,26 +36,15 @@
     document.removeEventListener('keydown', firstGesture);
   }
   function firstGesture(event) {
-    if (toggle.contains(event.target) || event.key === 'Tab') return;
+    if (event.key === 'Tab') return;
     play();
   }
   async function play() {
     try {
       await audio.play();
       stopWaiting();
-    } catch {
-      update();
-    }
+    } catch { /* Retry on the next gesture. */ }
   }
-  toggle.addEventListener('click', () => {
-    stopWaiting();
-    const enable = audio.paused;
-    if (enable) play();
-    else {
-      audio.pause();
-      stopBell();
-    }
-  });
   document.addEventListener('click', firstGesture);
   document.addEventListener('keydown', firstGesture);
   play();

@@ -223,22 +223,42 @@ for (const greeter of document.querySelectorAll('.welcomers button')) {
   });
 }
 
-const hosts = Array.from(document.querySelectorAll('.welcomers button[data-cast]'));
-const costumes = [
-  ['moa','모아 셰프', '0% center'],
-  ['fox','딱이 정찰대원','50% 50%'],
-  ['owl','두루 경장','100% 100%']
-];
-let shift = 0;
-if (hosts.length === costumes.length && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
-  setInterval(() => {
-    if (document.hidden || hosts.some(b=>b.matches(':hover,:focus') || b.classList.contains('greeting'))) return;
-    shift = (shift+1) % costumes.length;
-    hosts.forEach((button,i) => {
-      const [cast,name,place] = costumes[(i+shift)%costumes.length];
-      button.dataset.cast = cast;
-      button.style.setProperty('--place',place);
-      button.setAttribute('aria-label',name+' 인사하기');
-    });
-  }, 16000);
+function startParade() {
+  const host = document.querySelector('.welcomers button');
+  const route = document.querySelector('.mascot-route');
+  if (!host || !route) return;
+  const cast = [
+    ['모아 셰프',0,0], ['딱이 탐정',1,1], ['두루 탐정',1,2],
+    ['모아 정찰대원',0,1], ['딱이 셰프',1,3], ['두루 경장',1,8],
+    ['모아 경장',0,2], ['딱이 정찰대원',1,4], ['두루 셰프',1,6],
+    ['모아 탐정',1,0], ['딱이 경장',1,5], ['두루 정찰대원',1,7]
+  ];
+  function dress(element,[name,sheet,cell]) {
+    const row = sheet ? Math.floor(cell/3)*50 : 50;
+    element.style.setProperty('--sheet',sheet?'url(museum-parade.png)':'url(museum-welcome.png)');
+    element.style.setProperty('--size',sheet?'300% 300%':'300% 100%');
+    element.style.setProperty('--place',(cell%3)*50+'% '+row+'%');
+    element.dataset.costume=name;
+  }
+  const line = cast.slice(1).map((_,index)=>{
+    const walker = document.createElement('div');
+    walker.className='marcher';
+    walker.style.setProperty('--beat',(-index*.13)+'s');
+    walker.append(document.createElement('i'),document.createElement('i'),document.createElement('i'));
+    route.append(walker);
+    return walker;
+  });
+  let lead=0;
+  function arrange(){
+    dress(host,cast[lead]);
+    host.setAttribute('aria-label',cast[lead][0]+'와 인사하기');
+    line.forEach((item,i)=>dress(item,cast[(lead+i+1)%cast.length]));
+  }
+  arrange();
+  route.addEventListener('animationiteration',event=>{
+    if(event.target!==route || event.animationName!=='parade-pass') return;
+    lead=(lead+1)%cast.length;
+    arrange();
+  });
 }
+startParade();

@@ -12,22 +12,18 @@
 <link rel="stylesheet" href="shopsearch-class.css">
 <link rel="stylesheet" href="shopsearch-store.css">
 <link rel="stylesheet" href="shopsearch-archive.css">
-<link rel="stylesheet" href="shopsearch-museum.css?v=trio4">
+<link rel="stylesheet" href="shopsearch-museum.css?v=solo5">
 <script defer src="shopsearch-originals.js"></script>
-<script defer src="shopsearch-museum.js?v=trio4"></script>
-<style>
-#hall-toggle{position:fixed;right:14px;bottom:calc(12px + env(safe-area-inset-bottom));z-index:9;background:#174b40;color:#fffbe8;border:1px solid #fff9dc;border-radius:24px;font:700 14px/1.4 system-ui,sans-serif;padding:11px 16px;box-shadow:0 2px 9px #10291d40;cursor:pointer}
-#hall-toggle:focus-visible{outline:3px solid #f5ac2f;outline-offset:2px}
-.classroom footer{padding-bottom:66px}
-</style>
-<script defer src="shopsearch-hallway.js?v=bell2"></script>
+<script defer src="shopsearch-museum.js?v=solo5"></script>
+
+<script defer src="shopsearch-hallway.js?v=school3"></script>
 <link rel="stylesheet" href="shopsearch-moa.css?v=run1">
 <script defer src="shopsearch-moa.js?v=run1"></script>
 </head>
 <body class="classroom">
 <audio id="hallway" src="shopsearch-hallway.mp3" loop preload="auto"></audio>
 <audio id="school-bell" src="shopsearch-bell.mp3" preload="metadata"></audio>
-<button id="hall-toggle" type="button" aria-pressed="false" hidden>학교 소리 켜기</button>
+
 <header><div class="wrap bar">
 <a class="brand" href="shopsearch.html"><img src="shopsearch-icon.png" alt="" width="43" height="43">숍서치</a>
 <nav aria-label="숍서치 안내"><a href="shopsearch-privacy.html">개인정보 처리방침</a><a href="#updates">곧 업데이트 예정</a><a href="#plans">추후 업데이트 예정</a><a href="#prices">매점 가격표</a><a class="store-link" href="#museum">박물관</a></nav>
@@ -122,28 +118,14 @@
 <section class="museum" id="museum" aria-labelledby="museumhead">
 <div class="portico">
 <img src="museum-owl.png" width="1448" height="1086" alt="노을 아래 부엉이 깃발과 날개를 펼친 부엉이 조각이 있는 박물관">
-<div class="welcomers" role="group" aria-label="숍서치 인형탈 친구들">
-  <button type="button" data-cast="moa" aria-label="모아 셰프와 인사하기"></button>
-  <button type="button" data-cast="fox" aria-label="딱이 정찰대원과 인사하기"></button>
-  <button type="button" data-cast="owl" aria-label="두루 경장과 인사하기"></button>
-</div>
+<div class="welcomers"><button type="button" aria-label="모아 셰프와 인사하기"></button></div>
 <div class="grounds" aria-hidden="true">
   <div class="flyby"><i class="swallow"></i><i class="swallow"></i></div>
   <div class="jet"></div>
   <div class="staff"><i class="torso"></i><i class="back-leg"></i><i class="front-leg"></i></div>
   <div class="staff returning"><i class="torso"></i><i class="back-leg"></i><i class="front-leg"></i></div>
   <div class="service-van"></div>
-  <div class="mascot-route">
-    <div class="marcher" style="--outfit:100% 100%;--beat:-1.04s"><i></i><i></i><i></i></div>
-    <div class="marcher" style="--outfit:50% 50%;--beat:-0.91s"><i></i><i></i><i></i></div>
-    <div class="marcher" style="--outfit:0 100%;--beat:-0.78s"><i></i><i></i><i></i></div>
-    <div class="marcher" style="--outfit:100% 50%;--beat:-0.65s"><i></i><i></i><i></i></div>
-    <div class="marcher" style="--outfit:50% 100%;--beat:-0.52s"><i></i><i></i><i></i></div>
-    <div class="marcher" style="--outfit:0 50%;--beat:-0.39s"><i></i><i></i><i></i></div>
-    <div class="marcher" style="--outfit:0 0;--beat:-0.26s"><i></i><i></i><i></i></div>
-    <div class="marcher" style="--outfit:100% 0;--beat:-0.13s"><i></i><i></i><i></i></div>
-    <div class="marcher" style="--outfit:50% 0;--beat:-0.00s"><i></i><i></i><i></i></div>
-  </div>
+  <div class="mascot-route"></div>
   <div class="solo-visit"><div class="pupil"><i></i><i></i><i></i></div></div>
   <div class="school-trip">
     <div class="guide"><div class="staff"><i class="torso"></i><i class="back-leg"></i><i class="front-leg"></i></div></div>

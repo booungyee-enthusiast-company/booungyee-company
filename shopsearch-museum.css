@@ -122,7 +122,7 @@
 /* Keep the walkway below the controls, including on narrow phones. */
 #museum .portico{height:auto;aspect-ratio:4/3;container-type:inline-size}
 @media(max-width:700px){#museum .portico{height:clamp(420px,130vw,590px);aspect-ratio:auto}}
-#museum .entry{bottom:27%;z-index:2}
+#museum .entry{bottom:30%;z-index:2}
 .portico .grounds{position:absolute;inset:0;overflow:hidden;pointer-events:none}
 .grounds>*{position:absolute;left:0;animation:cross-court 34s linear infinite both}
 .grounds .service-van{height:12.5%;aspect-ratio:2;bottom:.7%;background:url(museum-service.png) center/contain no-repeat;filter:drop-shadow(0 3px 1px #331f1180);animation-delay:1.5s}
@@ -189,18 +189,16 @@
 /* Plush greeters stand just above the foreground walkway. */
 .portico .welcomers{position:absolute;inset:0;pointer-events:none}
 #museum .welcomers button{
-  --place:0%;--delay:0s;
-  position:absolute;bottom:6.1%;left:17%;height:16%;aspect-ratio:2/3;
+  --delay:0s;
+  position:absolute;bottom:10%;left:50%;translate:-50% 0;height:14%;aspect-ratio:2/3;
   background:transparent;border:0;padding:0;margin:0;min-width:0;width:auto;
   pointer-events:auto;cursor:pointer;transform-origin:50% 100%;
   animation:welcome-bow 8s var(--delay) ease-in-out infinite;
   filter:drop-shadow(1px 3px 2px #28100273);
 }
-#museum .welcomers button:nth-child(2){--place:50%;--delay:-5s;left:29%;bottom:6.6%}
-#museum .welcomers button:nth-child(3){--place:100%;--delay:-2.5s;left:76%}
 .welcomers button::before,.welcomers button::after{
   content:"";position:absolute;inset:0;
-  background:url(museum-welcome.png) var(--place) center/300% 100% no-repeat;
+  background:var(--sheet,url(museum-welcome.png)) var(--place,0% center)/var(--size,300% 100%) no-repeat;
 }
 .welcomers button::before{clip-path:polygon(0 0,100% 0,100% 100%,0 100%,0 56%,21% 58%,29% 50%,26% 42%,0 41%)}
 .welcomers button::after{
@@ -214,26 +212,24 @@
 @keyframes welcome-bow{0%,24%,100%{transform:rotate(0)}10%{transform:rotate(5deg)}18%{transform:rotate(-3deg)}}
 @keyframes welcome-hop{0%,100%{transform:none}14%{transform:scale(1.06,.9)}40%{transform:translateY(-28%) rotate(-8deg)}68%{transform:scale(1.1,.87)}82%{transform:translateY(-6%)}}
 @media(max-width:700px){
-  #museum .welcomers button{height:min(15%,20cqw);left:4%}
-  #museum .welcomers button:nth-child(2){left:19%}
-  #museum .welcomers button:nth-child(3){left:79%}
-}
+  #museum .welcomers button{height:min(14%,20cqw);left:50%}
+    }
 @media(prefers-reduced-motion:reduce){
   #museum .welcomers button,#museum .welcomers button::after{animation:none}
   #museum .welcomers button.greeting{filter:drop-shadow(0 0 5px gold)}
 }
 /* A single moving row keeps the gaps constant across the steps. */
 .portico .mascot-route{
-  display:flex;align-items:end;gap:1.7cqw;width:max-content;
+  display:flex;align-items:end;gap:1.1cqw;width:max-content;
   bottom:1%;pointer-events:none;animation:parade-pass 34s 2s linear infinite both;
 }
 .marcher{
-  position:relative;width:8.8cqw;aspect-ratio:3/4;flex:none;
+  position:relative;width:7.9cqw;aspect-ratio:3/4;flex:none;
   filter:drop-shadow(1px 2px 1px #32160466);
 }
 .marcher i{
   position:absolute;inset:0;
-  background:url(museum-parade.png) var(--outfit) / 300% 300% no-repeat;
+  background:var(--sheet) var(--place) / var(--size) no-repeat;
   transform-origin:50% 76%;
   animation:parade-sway 1.18s var(--beat) ease-in-out infinite;
 }
@@ -261,14 +257,3 @@
   75%{transform:translateY(-5%) rotate(-3deg) scaleY(.88)}
 }
 @media(prefers-reduced-motion:reduce){.portico .mascot-route,.marcher i{animation:none}}
-
-#museum .welcomers button[data-cast="fox"]{--place:50% 50%}
-#museum .welcomers button[data-cast="owl"]{--place:100% 100%}
-#museum .welcomers :is([data-cast="fox"],[data-cast="owl"])::before,
-#museum .welcomers :is([data-cast="fox"],[data-cast="owl"])::after{
-  background-image:url(museum-parade.png);
-  background-size:300% 300%;
-  background-position:var(--place);
-}
-#museum .welcomers button[data-cast="moa"]::before,
-#museum .welcomers button[data-cast="moa"]::after{background-position:0% center}
