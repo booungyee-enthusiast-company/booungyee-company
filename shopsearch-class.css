@@ -1,0 +1,94 @@
+@font-face{font-family:Chalk;src:url(shopsearch-gaegu.ttf) format('truetype');font-weight:700;font-display:swap}
+.classroom{--paper:#fffaf0;background-color:var(--paper);letter-spacing:-.035em}
+.classroom header{background:#fffdf6;border-color:#d9d9bc}
+.classroom .wrap{width:min(1168px,89%)}
+.classroom .bar{min-height:76px}
+.classroom nav a:last-child{color:#53705f}
+.classroom .brand:after{content:'알림장';font:700 22px/1 Chalk,sans-serif;margin:3px 0 0 1px;color:#367052;transform:rotate(-5deg)}
+.school{position:relative;isolation:isolate;overflow:hidden;background:repeating-linear-gradient(90deg,transparent 0 122px,#955f3410 122px 124px),linear-gradient(#fff4d5,#f9e5b9 79%,#e6ce9d);padding:48px 0 47px;border-bottom:6px solid #c49462}
+.school:before{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(115deg,#ffffff60 0 15%,transparent 15% 18%,#fffdf137 18% 28%,transparent 28%)}
+.windows{position:absolute;left:-18px;top:6%;bottom:5%;width:calc((100% - min(1168px,89%)) / 2 + 34px);border:8px solid #fff9e3;box-shadow:0 0 0 3px #c69f68,5px 6px 0 #88693825;background:linear-gradient(#a6dcf0,#e1f5fa 52%,#b6d98e);z-index:-1}
+.windows:before,.windows:after{content:"";position:absolute;inset:0;background:repeating-linear-gradient(to bottom,transparent 0 31%,#fff9e3 31% calc(31% + 10px),transparent calc(31% + 10px) 33.33%)}
+.windows:after{background:repeating-linear-gradient(90deg,transparent 0 55%,#fff9e3 55% calc(55% + 9px),transparent calc(55% + 9px) 100%)}
+.windows i{position:absolute;background:#fffef3;border-radius:45px;top:12%;width:60px;height:23px;box-shadow:20px -12px 0 -3px #fffef3,43px 3px 0 -5px #fffef3}
+.windows i+i{top:52%;left:20px}
+.clock{width:clamp(60px,6.8vw,114px);aspect-ratio:1;border-radius:50%;border:6px solid #6a523e;position:absolute;right:1.1%;top:10%;background:#fffcf2;box-shadow:2px 5px 0 #5738211c,inset 0 0 0 3px #f4e1ba;z-index:-1}
+.clock:before,.clock:after{position:absolute;content:"";background:#654732;bottom:49%;left:48%;width:5%;height:38%;border-radius:5px;transform-origin:50% 100%;transform:rotate(42deg)}
+.clock:after{transform:rotate(-74deg);height:28%}
+.school .wrap{position:relative}
+.board{position:relative;isolation:isolate;border:11px solid #bc844d;background:#125238;color:#fffff3;border-radius:8px;box-shadow:0 0 0 2px #84592f,0 9px 0 #895830,0 16px 16px #5f46182b,inset 0 0 0 4px #724d2c,inset 0 0 65px #092c2880;padding:38px 5.3% 75px}
+.board:before{content:'';position:absolute;z-index:-1;inset:4px;opacity:.21;background:url(shopsearch-chalk.png) repeat,radial-gradient(ellipse at 40% 40%,#409861 0%,transparent 72%);pointer-events:none}
+.board-top{display:flex;align-items:center;gap:20px}.chalk-label,.scribble,.board h1,.board h2,.byline,.now h2,.pageheading h2,.ruling{font-family:Chalk,'Malgun Gothic',sans-serif;font-weight:700}
+.chalk-label{font-size:25px;color:#e1fff1;line-height:1;display:none}
+.status{border:1.8px solid #fff397;border-radius:6px;display:inline-block;color:#fff495;line-height:1.4;font-size:16px;font-weight:750;padding:4px 13px;transform:rotate(-1deg)}
+.board h1{font-size:clamp(46px,5.9vw,84px);line-height:1.08;margin:16px 0 27px;letter-spacing:-.065em;color:#fffef4}
+.board h1 span{position:relative;color:#fff290;display:inline-block;letter-spacing:-.035em}
+.board h1 svg{position:absolute;bottom:-4px;left:0;width:105%;height:13px}
+.syllabus{width:73%;max-width:780px}.points{padding:0;list-style:none;counter-reset:item;margin:0}
+.points li{counter-increment:item;position:relative;padding-left:44px;display:block}
+.points li+li{margin-top:16px}
+.points li:before{content:counter(item);position:absolute;left:0;top:2px;text-align:center;font:700 24px/27px Chalk,sans-serif;border:2px solid currentColor;color:#fff19d;width:28px;height:28px;border-radius:52% 48% 54% 46%;transform:rotate(-6deg)}
+.points li:nth-child(even):before{color:#94ecf4;transform:rotate(5deg)}
+.board h2{font-size:clamp(25px,2.4vw,32px);line-height:1.16;color:#fffbe9;letter-spacing:-.04em}
+.board p{font-size:16px;font-weight:500;line-height:1.65;margin:3px 0 0;color:#f0faf1}
+.board-art{position:absolute;bottom:28px;right:3.7%;width:24%;display:grid;justify-items:center;align-items:end}
+.board-art img{width:95%;height:auto;position:relative;filter:drop-shadow(0 9px 0 #001f2030);transform:rotate(4deg)}
+.scribble{font-size:clamp(22px,2.25vw,30px);color:#fff293;transform:rotate(5deg);line-height:1.23;letter-spacing:-.065em;text-align:center}
+.curve{width:40%;margin:0 0 -8% -36%;transform:rotate(9deg)}
+.star{position:absolute;font:normal 47px/1 serif;color:#fff89f;left:-2%;bottom:8%}
+.star.b{left:auto;right:1%;bottom:62%;color:#fff;font-size:33px}
+.byline{position:absolute;top:32px;right:4%;font-size:21px;line-height:1.04;transform:rotate(3deg);text-align:right;color:#d5f1d9}
+.ledge{position:absolute;height:15px;background:#cb9253;left:-12px;right:-12px;bottom:-7px;box-shadow:inset 0 3px 0 #f4c986,0 5px 0 #8e532f,0 11px 12px #5134173b;border-radius:3px}
+.duster,.chalk{position:absolute;bottom:1px}
+.duster{left:21%;background:#5055c8;width:95px;height:26px;box-shadow:inset 0 4px 0 #797fff;border-bottom:10px solid #9d4e18;border-radius:3px 3px 8px 8px}
+.chalk,.chalk:before,.chalk:after{background:#ff8880;width:52px;height:10px;left:5%;border-radius:2px;box-shadow:inset 0 -3px #27453518}
+.chalk:before,.chalk:after{content:'';position:absolute;transform:rotate(18deg);background:#fff487;bottom:7px;left:36px}
+.chalk:after{background:#fff;left:73px;bottom:13px;transform:rotate(11deg)}
+.content{padding:30px 0 0}.now{display:grid;grid-template-columns:auto 1fr auto;align-items:center;gap:30px;padding:0 0 21px}
+.now h2{font-size:25px;min-width:126px;transform:rotate(-3deg);color:#125442;text-align:center}
+.now h2 span{font-size:37px;line-height:1;display:block;text-decoration:underline;text-decoration-color:#ffc759;text-decoration-thickness:5px;text-underline-offset:4px}
+.now p,.terms .copy,.subjects p,.pageheading p{font-size:16px;color:#41544c;line-height:1.78}.now strong{font-size:18px}
+.now a,.recordlinks a{color:#0e6249;font-weight:bold;font-size:15px}
+.terms{border-block:1px solid #c7c7ab}.terms summary{padding:11px 0;font-size:16px}.terms .copy{padding-bottom:16px}
+.lessons{margin-top:68px}.pageheading{display:flex;justify-content:space-between;align-items:end;gap:12px;margin-bottom:24px}
+.ruling{color:#13604b;font-size:23px}.pageheading h2{font-size:clamp(39px,5vw,57px);line-height:1.08}.pageheading p{text-align:right}
+.notebook{background:linear-gradient(90deg,transparent 71px,#edb3a5 71px 73px,transparent 73px),#fffefa;border:1px solid #d8d0b9;border-radius:6px;box-shadow:0 4px #fffbeb,0 5px #d3cdb9,0 9px #fffdf3,0 10px #d4cdbb,0 15px 29px #4736080c;position:relative;padding:0 42px 0 104px}
+.notebook:before{content:'';position:absolute;top:4px;left:19px;width:28px;bottom:0;background:radial-gradient(circle,#dcd6bd 0 5px,#fff 5.5px 7px,#d9d5c3 7.5px 8px,transparent 8.5px) center top/100% 36px repeat-y}
+.notebook summary{padding:25px 0;font-size:22px;gap:22px}
+.notebook summary span{font:700 27px/1 Chalk,sans-serif;color:#155c48;position:relative;isolation:isolate;min-width:75px;text-align:center}
+.notebook summary span:before{content:"";position:absolute;inset:37% -3px 2%;background:#ffeb8e;transform:rotate(-3deg);z-index:-1}
+.notebook details:nth-child(2n) summary span:before{background:#b9efd2}.notebook details:nth-child(3n) summary span:before{background:#ffcec4}
+.notebook summary:after{content:'+';font-size:27px;color:#1a694c}.notebook details[open] summary:after{content:'−'}
+.subjects{padding:0 0 30px 98px;max-width:875px}.subjects section+section{margin-top:26px}.subjects h3{font-size:20px;margin-bottom:6px}
+.subjects small{display:inline-block;font-size:14px;font-weight:bold;margin-top:7px;color:#79602a}
+.records{margin:70px 0 46px}.records h2{font-size:26px}.history{background:#fffef9;border-radius:9px;padding:0 17px;margin-top:17px}.records summary{font-size:17px;padding:12px 0}
+.recordlinks{display:flex;gap:12px 27px;flex-wrap:wrap;margin-top:16px}
+.classroom .support{margin-bottom:48px}.classroom footer{background:#103f33;color:#fff}.classroom footer a:hover{color:#fff495}
+@media(max-width:980px){
+.school .wrap{width:94%}.board{padding:32px 4% 65px}.syllabus{width:73%}.points li{padding-left:39px}.board p{font-size:15px}
+.board-art{right:2%}.clock{display:none}.byline{top:29px}
+}
+@media(max-width:760px){
+.classroom .wrap{width:92%}.classroom .bar{padding:9px 0 14px;flex-wrap:wrap;gap:9px}.classroom nav{width:100%;justify-content:space-between;gap:5px;font-size:clamp(12px,3.5vw,15px)}
+.school{padding:20px 0 29px}.school .wrap{width:95%}.board{padding:22px 5% 52px;border-width:7px;box-shadow:0 0 0 1px #805735,inset 0 0 0 2px #76432a,inset 0 0 38px #092c2860}
+.syllabus{width:100%}.points li{padding-left:32px}.board h1{font-size:clamp(30px,8.8vw,47px);margin:17px 0 23px}
+.board h2{font-size:clamp(21px,5.9vw,26px)}.points li:before{width:22px;height:22px;font-size:20px;line-height:21px;top:1px}
+.board p{font-size:15px;margin-top:6px}.points li+li{margin-top:21px}.status{font-size:13px;padding:3px 9px}.byline{font-size:15px;top:20px;right:6%}
+.duster{left:51%;height:21px;width:71px}.chalk,.chalk:before,.chalk:after{width:39px;height:8px}.chalk:after{left:57px}.chalk:before{left:28px}
+.ledge{left:-2px;right:-2px;bottom:-6px;height:12px}
+.board-art{margin:17px 0 -20px;width:100%;position:relative;right:auto;bottom:auto;display:flex;align-items:center;justify-content:flex-end;gap:10px}
+.board-art img{width:32%;max-width:128px}.scribble{font-size:clamp(17px,5.3vw,24px);transform:rotate(-4deg)}.curve,.star{display:none}
+.now{display:block;padding:0 5px 18px}.now h2{text-align:left;transform:none;margin-bottom:14px}.now h2 span{display:inline;font-size:28px}.now strong{font-size:16px}.now p,.terms .copy,.subjects p,.pageheading p{font-size:15px}.now a{display:inline-block;margin-top:9px}
+.terms summary{font-size:15px}.lessons{margin-top:37px}.pageheading{display:block;margin-bottom:16px}.pageheading p{text-align:left;margin-top:11px}.pageheading br{display:none}
+.notebook{background:linear-gradient(90deg,transparent 14px,#edb3a5 14px 15px,transparent 15px),#fffefa;padding:0 14px 0 27px}.notebook:before{display:none}
+.notebook summary{padding:19px 0;gap:9px;font-size:16px}.notebook summary span{font-size:20px;min-width:45px}.notebook summary:after{font-size:21px}.subjects{padding:0 4px 23px 0}.subjects h3{font-size:18px}.subjects small{font-size:13px}
+.records{margin:51px 0 28px}.records h2{font-size:23px}.recordlinks{gap:8px 15px}.records summary{font-size:15px;gap:7px}.classroom html{scroll-padding-top:130px}
+}
+@media(max-width:385px){.classroom nav{font-size:12px}.board h1{font-size:8.35vw}.notebook summary{font-size:15px}.notebook summary span{font-size:18px}.board p{font-size:14px}}
+@media print{.board{background:#fff;color:#123e33}.board *{color:inherit!important}.windows,.clock,.ledge,.duster,.chalk,.board-art{display:none}}
+.board-top .current-link{color:#e1f5dd;font-size:15px;text-decoration:underline;text-underline-offset:4px;text-decoration-color:#b6dbbd}
+.board-top .current-link:hover{color:#ffed81}.board-top .current-link:focus-visible{outline-color:#ffe183}
+.classroom nav a{white-space:nowrap}.classroom .board .status{background:transparent}
+@media(max-width:760px){html{scroll-padding-top:125px}.board-top{gap:12px}.board-top .current-link{font-size:13px}.classroom .brand img{height:32px;width:32px}.classroom nav{flex-wrap:wrap;gap:6px 10px}.classroom nav a{font-size:clamp(11px,3.36vw,15px)}.classroom .byline{display:none}}
+@media (min-width:761px) and (max-width:1400px){.clock{right:-1.7%}}
+@media(max-width:360px){.board-top{gap:10px}.board-top .current-link{font-size:12px}.board-top .status{font-size:12px}}

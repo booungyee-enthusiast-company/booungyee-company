@@ -1,0 +1,31 @@
+/* 매점 차양 아래에 가격표를 붙인다. */
+.kiosk{margin:78px auto 62px;position:relative;padding:32px 12px 12px;background:repeating-linear-gradient(90deg,#c8935e,#dfad76 60px,#bf854f 62px);border-radius:18px 18px 7px 7px;box-shadow:0 5px #8e602f,0 14px 25px #50320d19}
+.canopy{z-index:1;position:absolute;left:-10px;right:-10px;top:-12px;height:64px;filter:drop-shadow(0 6px 3px #7b481c33)}
+.canopy:before,.canopy:after{content:"";position:absolute;inset:0;background:repeating-linear-gradient(90deg,#d9563b 0 5.88%,#fff3cc 5.88% 11.765%);border-radius:10px 10px 0 0}
+.canopy:before{bottom:27px;clip-path:polygon(.8% 0,99.2% 0,100% 100%,0 100%)}
+.canopy:after{top:36px;border-radius:0;background:linear-gradient(#b3412430,#91382009),repeating-linear-gradient(90deg,#d9563b 0 5.88%,#fff3cc 5.88% 11.765%);mask:radial-gradient(ellipse 50% 100% at 50% top,#000 98%,transparent 100%) left top /calc(100% / 17) 100% repeat-x}
+.stall{position:relative;background:#fffdf0;padding:50px 6% 37px;border:2px solid #9f6b34;border-radius:4px}
+.menuhead{display:flex;align-items:center;justify-content:space-between;gap:16px}
+.menuhead p{color:#a83c28;font:bold 23px/1.2 Chalk,sans-serif}.menuhead h2{font:bold clamp(46px,6vw,68px)/1.14 Chalk,sans-serif;color:#3c2719;letter-spacing:-.05em}
+.ticket{background:#ffef99;padding:15px 24px;color:#54391a;transform:rotate(2deg);font-size:16px;text-align:center;box-shadow:2px 5px 1px #b48a4525;position:relative}
+.ticket:before{content:'';background:#f3dfb893;position:absolute;width:85px;height:21px;top:-12px;left:32%;transform:rotate(-5deg)}
+.ticket b{display:block;color:#913623;font-size:17px}
+.menuintro{color:#6d5540;margin:15px 0 23px;font-size:16px}.kiosk table{border-collapse:collapse;width:100%;font-size:17px;color:#412b20}
+.kiosk caption{position:absolute;clip-path:inset(50%);height:1px;width:1px;overflow:hidden}
+.kiosk th,.kiosk td{padding:18px 12px;text-align:left;border-bottom:1px dashed #c7b48b}
+.kiosk thead th{background:#eee3c8;border-block:2px solid #866239;font-size:15px;padding-block:11px}
+.kiosk tr>:last-child{text-align:right;white-space:nowrap}.kiosk tbody th{font-size:20px;white-space:nowrap;width:15%}
+.kiosk tbody td:last-child{font:bold 28px/1.1 Chalk,sans-serif;color:#ac351e;min-width:140px;font-variant-numeric:tabular-nums}
+.kiosk tbody tr:last-child>*{border-bottom:2px solid #866239}.fineprint{color:#604930;margin-top:23px;font-size:15px}.fineprint h3{margin-bottom:8px;font-size:18px}.fineprint p+p{margin-top:6px}
+.classroom nav a[href="#prices"]{color:#a03928}
+@media(max-width:760px){
+.kiosk{margin:59px auto 41px;padding:21px 6px 6px}.canopy{height:42px;left:-4px;right:-4px;top:-4px}.canopy:before{bottom:15px}.canopy:after{top:26px}
+.stall{padding:36px 16px 20px}.menuhead{flex-wrap:wrap;gap:10px}.ticket{transform:none;padding:9px 13px;text-align:left;font-size:14px}.ticket b{font-size:15px}.ticket:before{left:auto;right:-7px;width:53px;height:15px;transform:rotate(11deg)}
+.menuintro{font-size:14px;margin:16px 0}.kiosk tbody,.kiosk table{display:block}.kiosk thead{position:absolute;clip-path:inset(50%);width:1px;height:1px;overflow:hidden}
+.kiosk tbody tr{display:grid;grid-template-columns:1fr auto;align-items:center;padding:16px 0;border-top:1px dashed #cdb792;gap:5px 0}.kiosk tbody tr:first-child{border-top:2px solid #916b36}.kiosk tbody tr:last-child{border-bottom:2px solid #916b36}
+.kiosk tbody tr>*:nth-child(n){padding:0;border:0;min-width:0;width:auto}.kiosk tbody td:first-of-type{grid-column:1/-1;grid-row:2;font-size:15px}.kiosk tbody td:last-child{font-size:24px}.fineprint{font-size:14px}
+.classroom nav{display:grid;grid-template-columns:1fr 1fr;text-align:center;gap:4px 12px}.classroom nav a{font-size:14px;line-height:1.8}
+.classroom .bar{padding:9px 0;gap:6px}.classroom header{position:relative}html{scroll-padding-top:15px}
+}
+@media(min-width:761px) and (max-width:980px){.classroom nav{font-size:14px;gap:17px}.classroom .brand{font-size:21px}.classroom .brand:after{font-size:18px}}
+
