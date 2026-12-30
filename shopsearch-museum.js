@@ -57,7 +57,12 @@ function ageDrives(exhibits) {
   // One step per newer release, capped at the last of the 50 preview stages.
   const ranks = new Map(versions.map((version, rank) => [version, rank]));
   for (const item of exhibits) {
-    const age = Math.min(49, ranks.get(item.dataset.version)) / 49;
+    const stage = Math.min(50, ranks.get(item.dataset.version) + 1);
+    const age = (stage - 1) / 49;
+    // Eleven incremental amounts of corrosion, starting at stage 40.
+    const corrosion = Math.max(0, stage - 39) / 11;
+    item.style.setProperty('--corrosion', corrosion.toFixed(5));
+    item.style.setProperty('--dust', (corrosion ** 2).toFixed(5));
     item.style.setProperty('--age', age.toFixed(5));
     item.style.setProperty('--shine', (1 - age).toFixed(5));
   }

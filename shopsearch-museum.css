@@ -95,3 +95,24 @@
 @media(max-width:820px){.vault{grid-template-columns:1fr;gap:40px;max-width:380px}.artifact+.artifact{border-top:1px solid #826546}}
 
 #first-apk .brass h4{font-size:clamp(19px,2vw,25px);white-space:nowrap}
+
+/* Chipped metal at the corners and loose rust on the shelf inside the glass. */
+.vault .drive::before,.vault .drive::after{
+  content:"";position:absolute;pointer-events:none;z-index:2
+}
+.vault .drive::before{
+  inset:19.4% 27.9% 33.1% 27.3%;
+  background:repeating-radial-gradient(ellipse at 4% 96%,#281508 0 1px,#6e3218 1.4px 2px,#b16832 2.5px 3px,#25150a 3.6px 5px);
+  clip-path:polygon(0 0,12% 0,9% 1%,8% 3%,5% 2%,4% 5%,2% 4%,0 9%,0 79%,2% 84%,1% 89%,5% 92%,4% 95%,9% 95%,11% 98%,19% 100%,83% 100%,87% 98%,90% 99%,93% 95%,97% 96%,96% 93%,100% 86%,100% 100%,0 100%);
+  opacity:var(--corrosion,0)
+}
+.vault .drive::after{
+  left:13%;right:13%;top:74%;height:5.3%;
+  background:radial-gradient(ellipse at 24% 74%,#70300ecc,transparent 24%),
+    radial-gradient(ellipse at 79% 60%,#884018bb,transparent 19%),
+    radial-gradient(#eea651 12%,transparent 21%) 0 0/3.9% 37%,
+    radial-gradient(#542106 19%,transparent 26%) 1px 2px/5.2% 49%,
+    radial-gradient(#ae501c 15%,transparent 24%) 0 0/2.3% 29%;
+  mask-image:radial-gradient(ellipse at 24% 70%,black 8%,transparent 37%),radial-gradient(ellipse at 79% 64%,black 8%,transparent 32%),radial-gradient(ellipse at 49% 73%,#0009,transparent 55%);
+  opacity:var(--dust,0)
+}
