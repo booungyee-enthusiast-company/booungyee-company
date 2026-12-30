@@ -71,3 +71,8 @@
 #museum .exhibits{gap:44px}
 #museum .case{max-width:300px;margin:auto}
 }
+#museum .inscription{top:2.5%}
+#museum .portico{height:clamp(450px,65vw,850px)}
+#museum .portico>img{object-position:56% top}
+#first-apk hr{width:70%;border:0;border-top:1px solid #c9b89a;margin:32px auto}
+@media(max-width:700px){#museum .portico{height:clamp(420px,130vw,590px)}#museum h2{font-size:clamp(23px,6vw,32px);margin:2px 0}#museum .inscription small{font-size:10px}}
