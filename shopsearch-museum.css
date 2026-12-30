@@ -76,3 +76,20 @@
 #museum .portico>img{object-position:56% top}
 #first-apk hr{width:70%;border:0;border-top:1px solid #c9b89a;margin:32px auto}
 @media(max-width:700px){#museum .portico{height:clamp(420px,130vw,590px)}#museum h2{font-size:clamp(23px,6vw,32px);margin:2px 0}#museum .inscription small{font-size:10px}}
+
+#museum #first-apk{margin:42px -5.556% 0;padding:44px 5% 42px;background:#160e08;color:#f5d8a3;border:0}
+#museum #vault-title{color:#fff1d7;margin:9px auto 12px}
+#first-apk>p{color:#e4cdb6;font-size:15px;max-width:580px}
+.vault{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));max-width:890px;margin:0 auto;align-items:start}
+.drive{aspect-ratio:3/4;background:url(museum-drives.png) left center/200% 100% no-repeat}
+.artifact:last-child .drive{background-position:right center}
+.brass{position:relative;margin:-3% auto 17px;width:82%;padding:13px 4px;background:linear-gradient(120deg,#c39454,#ffe7ad 42%,#d0a365);border:4px double #765427;color:#342012;box-shadow:0 5px 10px #0008}
+.brass h4{font:700 26px/1.25 Batang,serif;margin:4px auto}
+#first-apk .brass p{margin:0;font-size:14px;letter-spacing:.04em}
+#first-apk .artifact a{border-radius:5px;padding:13px 20px;background:linear-gradient(#503d2c,#22170e);border:1px solid #ddbc80;box-shadow:inset 0 0 0 3px #28190e,0 4px #070403;color:#ffe4a8}
+#first-apk .artifact a:hover,#first-apk .artifact a:focus-visible{background:#744822;outline:2px solid #ffe9bb;outline-offset:3px}
+#first-apk .artifact a:active{transform:translateY(3px)}
+.curator{margin:20px 5% 0;text-align:left;padding:19px;color:#382514;background:#fff3d8}
+#first-apk .curator p{margin:7px 0;font-size:15px}
+.curator button{font:inherit;font-size:14px;cursor:pointer;text-decoration:underline;border:0;background:transparent;padding:8px 0;color:inherit}
+@media(max-width:680px){.vault{grid-template-columns:1fr;gap:40px;max-width:380px}.artifact+.artifact{border-top:1px solid #826546}}

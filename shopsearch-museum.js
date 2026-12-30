@@ -34,3 +34,18 @@ for(const b of tickets)b.addEventListener('click',()=>{
 });
 document.getElementById('reset-stamps').addEventListener('click',()=>{visits.clear();saveBook()});
 paintBook();
+
+for (const exhibit of document.querySelectorAll('.artifact')) {
+  const link = exhibit.querySelector('a[download]');
+  const note = exhibit.querySelector('.curator');
+  link.setAttribute('aria-expanded', 'false');
+  link.addEventListener('click', () => {
+    note.hidden = false;
+    link.setAttribute('aria-expanded', 'true');
+  });
+  note.querySelector('button').addEventListener('click', () => {
+    note.hidden = true;
+    link.setAttribute('aria-expanded', 'false');
+    link.focus({preventScroll:true});
+  });
+}
