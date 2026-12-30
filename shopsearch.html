@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>숍서치 업데이트 알림장 · 부엉이덕후상사</title>
+<title>숍서치 업데이트 알림장과 어린이 박물관 · 부엉이덕후상사</title>
 <meta name="description" content="숍서치의 현재 테스트 기능, 곧 업데이트할 1.1.0, 추후 업데이트 예정인 1.1.1부터 1.2.1까지의 계획과 버전별 개인정보 처리방침을 확인하세요.">
 <meta name="theme-color" content="#104c3e">
 <link rel="icon" href="shopsearch-icon.png">
@@ -11,28 +11,33 @@
 <link rel="preload" href="shopsearch-gaegu.ttf" as="font" type="font/ttf" crossorigin>
 <link rel="stylesheet" href="shopsearch-class.css">
 <link rel="stylesheet" href="shopsearch-store.css">
+<link rel="stylesheet" href="shopsearch-archive.css">
+<link rel="stylesheet" href="shopsearch-museum.css">
+<script defer src="shopsearch-originals.js"></script>
+<script defer src="shopsearch-museum.js"></script>
 </head>
 <body class="classroom">
 <header><div class="wrap bar">
 <a class="brand" href="shopsearch.html"><img src="shopsearch-icon.png" alt="" width="43" height="43">숍서치</a>
-<nav aria-label="숍서치 안내"><a href="shopsearch-privacy.html">개인정보 처리방침</a><a href="#updates">곧 업데이트 예정</a><a href="#plans">추후 업데이트 예정</a><a href="#prices">매점 가격표</a></nav>
+<nav aria-label="숍서치 안내"><a href="shopsearch-privacy.html">개인정보 처리방침</a><a href="#updates">곧 업데이트 예정</a><a href="#plans">추후 업데이트 예정</a><a href="#prices">매점 가격표</a><a class="store-link" href="#museum">박물관</a></nav>
 </div></header>
 <main>
 <section class="school" id="updates" aria-labelledby="next-title">
 <div class="windows" aria-hidden="true"><i></i><i></i></div>
 <div class="clock" aria-hidden="true"></div>
 <div class="wrap">
-<div class="board">
+<div class="board" data-edition="1.1.0">
 <div class="duster" aria-hidden="true"></div><span class="chalk" aria-hidden="true"></span>
 <div class="board-top"><span class="status">곧 업데이트 예정</span><a class="current-link" href="#current">현재 테스트판 1.0.2 ↓</a></div>
 <h1 id="next-title">업데이트 버전 <span>1.1.0<svg viewBox="0 0 180 16" preserveAspectRatio="none" aria-hidden="true"><path d="M3 11 Q68 1 175 6 M9 14 Q72 6 144 10" fill="none" stroke="currentColor" stroke-linecap="round" stroke-width="3"/></svg></span></h1>
-<div class="syllabus">
+<div class="edition-body"><div class="reader-controls" hidden role="group" aria-label="1.1.0 보기 방식"><button type="button" aria-pressed="true">원본 1쪽</button><button type="button" aria-pressed="false">원본 2쪽</button><button type="button" aria-pressed="false">요약본 보기</button></div><figure class="chalk-page"><a class="view-slide" href="shopsearch-slides/110a.png" aria-label="1.1.0 · 쇼핑 앱과 배달 앱 원본 크게 보기"><img src="shopsearch-slides/110a.png" alt="1.1.0 · 쇼핑 앱과 배달 앱" width="3840" height="2160" fetchpriority="high"></a></figure>
+<figure class="chalk-page"><a class="view-slide" href="shopsearch-slides/110b.png" aria-label="1.1.0 · 해외 쇼핑과 키워드 알림, 안전 안내 원본 크게 보기"><img src="shopsearch-slides/110b.png" alt="1.1.0 · 해외 쇼핑과 키워드 알림, 안전 안내" width="3840" height="2160" loading="lazy"></a></figure><div class="pager" hidden><button type="button">← 이전</button><span class="page-count" aria-live="polite">1 / 2</span><button type="button">다음 →</button></div><div class="lesson-notes"><div class="syllabus">
 <ol class="points">
-<li><h2>쇼핑 앱에서 한 번에 찾기</h2><p>4910, 다이소몰, 와디즈, 화해에서 옷·신발·시계 같은 상품 정보를 모아 비교해요. 와디즈는 관심 키워드가 들어간 펀딩을 찾아 슈퍼 얼리버드 결제 시점을 알려줘요.</p></li>
-<li><h2>배달 앱 쿠폰까지 비교하기</h2><p>“짜장면 어디가 싸?”라고 물으면 배달의민족 등에서 쿠폰 적용 가격을 비교해요. 직접 요청한 경우에만 결제를 도와주는 방식도 준비하고 있어요.</p></li>
+<li><h2>쇼핑 앱과 펀딩 비교</h2><p>4910, 다이소몰, 와디즈, 화해에서 원하는 상품을 찾아요. 와디즈에서는 관심 키워드를 등록하고 슈퍼 얼리버드가 열릴 때 알림을 받아요.</p></li>
+<li><h2>쿠폰을 적용한 배달 가격 비교</h2><p>“짜장면 어디가 싸?”라고 물으면 배달 앱별 쿠폰과 가격을 비교해요. 결제는 직접 요청한 경우에만 도와주는 방식으로 구상했어요.</p></li>
 <li><h2>해외 구매처 알아보기</h2><p>일본에서 살 물건은 일본 쇼핑몰끼리, 나라에 상관없이 찾고 싶다면 여러 나라의 판매처를 비교해요.</p></li>
 <li><h2>키워드로 알림 받기</h2><p>모델명을 몰라도 “블루투스 이어폰”처럼 등록하면 가격 대비 성능이 좋은 제품부터 알려줘요.</p></li>
-<li><h2>위험한 구매는 한 번 더 확인하기</h2><p>불법 행위나 누군가를 해칠 목적의 상품 추천을 막아요. 자전거나 자동차를 살 때는 지켜야 할 법과 권장 안전용품을 구분해 안내해요.</p></li>
+<li><h2>쇼핑 중 안전 안내</h2><p>위험한 목적의 상품 추천을 중단하고, 자전거와 자동차를 구매할 때 법적 의무와 권장 안전용품을 구분해 안내해요.</p></li>
 </ol>
 <aside class="board-art" aria-label="모아 탐정의 쇼핑 메모">
 <div class="scribble">“짜장면 한 그릇,<br>쿠폰 쓰면 어디가 쌀까?”</div>
@@ -41,7 +46,7 @@
 <span class="star a" aria-hidden="true">✧</span><span class="star b" aria-hidden="true">✧</span>
 </aside>
 </div>
-<div class="byline">떠드는놈<br>CODEX</div>
+</div></div>
 </div>
 <div class="ledge" aria-hidden="true"></div>
 </div>
@@ -52,33 +57,34 @@
 <div><strong>안드로이드 비공개 테스트 준비판 · 빌드 25</strong><p>제품명으로 에누리와 다나와 가격을 비교하고 원하는 가격에 알림을 받을 수 있어요. 이 테스트판에서는 구독 없이 가격 알림을 개수 제한 없이 등록할 수 있어요.</p></div>
 <a href="shopsearch-privacy-25.html">처리방침 보기 ↗</a>
 </section>
-<a class="fees" href="#prices">요금제가 궁금하다면?　매점 가격표 보러 가기 ↓</a>
+<nav class="signpost" aria-label="반 안내"><a href="#plans">다음 버전 보기 ↓</a><a href="#prices">매점 가격표 ↓</a><a href="#museum">어린이 박물관 ↓</a></nav>
 <section id="plans" class="lessons">
-<div class="pageheading"><div><span class="ruling">숍서치 개발 노트</span><h2>추후 업데이트 예정</h2></div><p>궁금한 버전을 펼쳐 보세요.<br>일정과 요금은 기획 단계에서 바뀔 수 있어요.</p></div>
+<div class="pageheading"><div><span class="ruling">숍서치 개발 노트</span><h2>추후 업데이트 예정</h2></div><p>버전을 누르면 피그마 원본이 열려요.<br>일정과 가격은 아직 기획 중이에요.</p></div>
 <div class="notebook">
-<details id="v111" open><summary><span>1.1.1</span>유행하는 상품과 진로별 준비물</summary>
-<div class="subjects"><section><h3>요즘 인기 있는 제품 찾기</h3><p>“하츄핑 학용품 추천해 줘.” 캐릭터와 물건 종류를 알려주면 어울리는 문구류를 찾아요. 원하는 제품이 없으면 비슷한 캐릭터도 제안해요.</p><small>이용안 · 무료·유료 모두 월 5회</small></section>
-<section><h3>학생을 위한 진로별 장비 추천</h3><p>프로게이머를 꿈꾼다면 예산과 선호 브랜드를 먼저 물어봐요. 그 안에서 컴퓨터, 키보드, 헤드셋, 마우스를 어떻게 갖출지 함께 정리해요.</p><small>이용안 · 무료·유료 모두 월 2회</small></section></div></details>
-<details id="v112"><summary><span>1.1.2</span>내게 필요한 물건과 재입고 알림</summary>
-<div class="subjects"><section><h3>물건에 맞는 직업과 준비물</h3><p>휴대폰 목업을 찾는다면 액세서리 판매용인지 매장 전시용인지 물어보고, 선택한 용도에 맞는 준비물을 추천해요.</p><small>이용안 · 무료 월 3회 · 유료 월 29,000원 이상</small></section>
-<section><h3>고장 난 제품의 부품 찾기</h3><p>모델명과 증상을 바탕으로 제조사 공식 사이트에서 호환되는 교체 부품과 구입처를 찾아요.</p><small>이용안 · 무료 월 4회 · 유료 월 12,900원부터</small></section>
-<section><h3>내 사이즈 재입고 알림</h3><p>“무신사에서 이 운동화 검정 270mm가 다시 들어오면 알려 줘.” 지정한 색상과 사이즈가 함께 입고될 때 알려줘요.</p><small>이용안 · 월 12,900원 이상</small></section>
-<section><h3>자주 쓰는 생필품 다시 사기</h3><p>치약이나 칫솔, 가글이 떨어질 때쯤 다시 살지 물어봐요. 기존 구매처와 더 싼 곳을 비교하고, 미리 허용한 경우에만 자동 결제를 진행하는 구상이에요. 아직 필요 없으면 2주 뒤나 원할 때 다시 알려줘요.</p><small>이용안 · 무료 최대 3개 · 월 11,900원부터 무제한</small></section></div></details>
-<details id="v113"><summary><span>1.1.3</span>AI 상담과 제작자 답변</summary>
-<div class="subjects"><section><h3>앱 사용법을 알려주는 AI 상담사</h3><p>“가격 알림이 안 와요.” 이렇게 물으면 알림 권한을 어디서 확인하는지 알려줘요. 자주 들어오는 문의는 다음 개선에 참고할 계획이에요.</p></section>
+<details id="v111" data-edition="1.1.1"><summary><span>1.1.1</span>유행하는 상품과 진로별 준비물</summary>
+<div class="edition-body"><div class="reader-controls" hidden role="group" aria-label="1.1.1 보기 방식"><button type="button" aria-pressed="true">원본 보기</button><button type="button" aria-pressed="false">요약본 보기</button></div><figure class="chalk-page"><a class="view-slide" href="shopsearch-slides/111.png" aria-label="1.1.1 · 유행 상품과 학생 장비 원본 크게 보기"><img src="shopsearch-slides/111.png" alt="1.1.1 · 유행 상품과 학생 장비" width="3840" height="2160" loading="lazy"></a></figure><div class="lesson-notes"><div class="subjects"><section><h3>요즘 인기 있는 제품 찾기</h3><p>“하츄핑 학용품 추천해 줘.” 캐릭터와 물건 종류를 알려주면 어울리는 문구류를 찾아요. 원하는 제품이 없으면 비슷한 캐릭터도 제안해요.</p><small>이용 기획안 · 무료·유료 모두 월 5회</small></section>
+<section><h3>꿈꾸는 직업에 맞는 장비 추천</h3><p>프로게이머를 꿈꾼다면 예산과 선호 브랜드를 먼저 물어봐요. 그 안에서 컴퓨터, 키보드, 헤드셋, 마우스를 어떻게 갖출지 함께 정리해요.</p><small>이용 기획안 · 무료·유료 모두 월 2회</small></section></div></div></div></details>
+<details id="v112" data-edition="1.1.2"><summary><span>1.1.2</span>내게 필요한 물건과 재입고 알림</summary>
+<div class="edition-body"><div class="reader-controls" hidden role="group" aria-label="1.1.2 보기 방식"><button type="button" aria-pressed="true">원본 1쪽</button><button type="button" aria-pressed="false">원본 2쪽</button><button type="button" aria-pressed="false">요약본 보기</button></div><figure class="chalk-page"><a class="view-slide" href="shopsearch-slides/112a.png" aria-label="1.1.2 · 직업별 준비물, 부품, 재입고 원본 크게 보기"><img src="shopsearch-slides/112a.png" alt="1.1.2 · 직업별 준비물, 부품, 재입고" width="3840" height="2160" loading="lazy"></a></figure>
+<figure class="chalk-page"><a class="view-slide" href="shopsearch-slides/112b.png" aria-label="1.1.2 · 생필품 구매 시기 원본 크게 보기"><img src="shopsearch-slides/112b.png" alt="1.1.2 · 생필품 구매 시기" width="3840" height="2160" loading="lazy"></a></figure><div class="pager" hidden><button type="button">← 이전</button><span class="page-count" aria-live="polite">1 / 2</span><button type="button">다음 →</button></div><div class="lesson-notes"><div class="subjects"><section><h3>물건의 용도에 맞는 준비물</h3><p>휴대폰 목업을 찾는다면 액세서리 판매용인지 매장 전시용인지 물어보고, 선택한 용도에 맞는 준비물을 추천해요.</p><small>이용 기획안 · 무료 월 3회 · 유료 월 29,000원 이상</small></section>
+<section><h3>고장 난 제품의 교체 부품 찾기</h3><p>모델명과 증상을 바탕으로 제조사 공식 사이트에서 호환되는 교체 부품과 구입처를 찾아요.</p><small>이용 기획안 · 무료 월 4회 · 유료 월 12,900원부터</small></section>
+<section><h3>내 사이즈 재입고 알림</h3><p>“무신사에서 이 운동화 검정 270mm가 다시 들어오면 알려 줘.” 지정한 색상과 사이즈가 함께 입고될 때 알려줘요.</p><small>이용 기획안 · 월 12,900원 이상</small></section>
+<section><h3>자주 쓰는 생필품 다시 사기</h3><p>치약이나 칫솔, 가글이 떨어질 때쯤 다시 살지 물어봐요. 기존 구매처와 더 싼 곳을 비교하고, 미리 허용한 경우에만 자동 결제를 진행하는 구상이에요. 아직 필요 없으면 2주 뒤나 원할 때 다시 알려줘요.</p><small>이용 기획안 · 무료 최대 3개 · 월 11,900원부터 무제한</small></section></div></div></div></details>
+<details id="v113" data-edition="1.1.3"><summary><span>1.1.3</span>AI 상담과 제작자 답변</summary>
+<div class="edition-body"><div class="reader-controls" hidden role="group" aria-label="1.1.3 보기 방식"><button type="button" aria-pressed="true">원본 보기</button><button type="button" aria-pressed="false">요약본 보기</button></div><figure class="chalk-page"><a class="view-slide" href="shopsearch-slides/113.png" aria-label="1.1.3 · AI 상담과 제작자 답변 원본 크게 보기"><img src="shopsearch-slides/113.png" alt="1.1.3 · AI 상담과 제작자 답변" width="3840" height="2160" loading="lazy"></a></figure><div class="lesson-notes"><div class="subjects"><section><h3>앱 사용법을 알려주는 AI 상담사</h3><p>“가격 알림이 안 와요.” 이렇게 물으면 알림 권한을 어디서 확인하는지 알려줘요. 자주 들어오는 문의는 다음 개선에 참고할 계획이에요.</p></section>
 <section><h3>상담이 끊겨도 이어서 묻기</h3><p>기기에서 AI를 쓸 수 없을 때는 기본 도움말과 온라인 상담 중에서 선택해요. 전송할 질문을 먼저 보고 동의할 수 있고, 답변이 늦어지면 작성한 질문을 그대로 다시 보낼 수 있어요.</p></section>
-<section><h3>제작자에게 답변 받기</h3><p>보내고 싶은 부분만 골라 미리 보고 익명으로 전달해요. 제작자가 답변을 남기면 질문한 사람에게 알림이 가요.</p></section></div></details>
-<details id="v114"><summary><span>1.1.4</span>배송비와 구매 옵션까지 비교</summary>
-<div class="subjects"><section><h3>상품 상세 페이지로 바로 가기</h3><p>상품을 누르면 해당 쇼핑 앱에서 열고, 앱이 없으면 웹으로 연결해요. 상품을 정확히 찾지 못하면 해당 쇼핑몰의 검색 결과를 보여줘요.</p></section>
+<section><h3>제작자에게 답변 받기</h3><p>보내고 싶은 부분만 골라 미리 보고 익명으로 전달해요. 제작자가 답변을 남기면 질문한 사람에게 알림이 가요.</p></section></div></div></div></details>
+<details id="v114" data-edition="1.1.4"><summary><span>1.1.4</span>배송비와 구매 옵션까지 비교</summary>
+<div class="edition-body"><div class="reader-controls" hidden role="group" aria-label="1.1.4 보기 방식"><button type="button" aria-pressed="true">원본 보기</button><button type="button" aria-pressed="false">요약본 보기</button></div><figure class="chalk-page"><a class="view-slide" href="shopsearch-slides/114.png" aria-label="1.1.4 · 배송비와 옵션 비교 원본 크게 보기"><img src="shopsearch-slides/114.png" alt="1.1.4 · 배송비와 옵션 비교" width="3840" height="2160" loading="lazy"></a></figure><div class="lesson-notes"><div class="subjects"><section><h3>상품 상세 페이지로 바로 가기</h3><p>상품을 누르면 해당 쇼핑 앱에서 열고, 앱이 없으면 웹으로 연결해요. 상품을 정확히 찾지 못하면 해당 쇼핑몰의 검색 결과를 보여줘요.</p></section>
 <section><h3>배송비까지 더한 금액으로 정렬</h3><p>29,000원에 배송비 3,000원이 붙으면 32,000원이에요. 무료 배송인 31,000원 상품이 먼저 나와요. 판매처가 하나라면 ‘판매처 1곳 확인’이라고 표시해요.</p></section>
-<section><h3>다른 옵션의 할인가 구분</h3><p>검정 270mm를 찾는데 흰색 250mm만 할인한다면 ‘다른 옵션 가격’이라고 표시해요. 원하는 옵션의 가격을 확인하면 그 금액도 보여줘요.</p></section></div></details>
-<details id="v120"><summary><span>1.2.0</span>주식 시세와 통신 요금제</summary>
-<div class="subjects"><section><h3>주식 가격 알림</h3><p>관심 있는 주식의 가격 변화를 알려주고 매수·매도 시점을 판단할 때 참고할 정보를 제공하는 기능을 검토하고 있어요.</p><small>이용안 · 월 29,000원 요금제</small></section>
-<section><h3>나에게 맞는 통신 요금제</h3><p>필요한 데이터와 통화량, 예산을 말하면 이동통신 3사와 SK 7mobile, KB Liiv M 같은 알뜰폰 요금제를 함께 비교해요.</p><small>이용안 · 무료 연 12회 · 유료 월 10,000원 이상</small></section></div></details>
-<details id="v121"><summary><span>1.2.1</span>중고 판매 도우미</summary>
-<div class="subjects"><section><h3>판매 시점과 예상 가격</h3><p>비슷한 물건의 중고 시세를 살펴보고, 사진에서 확인한 흠집 등 제품 상태를 반영해 예상 판매가와 판매하기 좋은 시기를 알려줘요.</p></section>
+<section><h3>다른 옵션의 할인가 구분</h3><p>검정 270mm를 찾는데 흰색 250mm만 할인한다면 ‘다른 옵션 가격’이라고 표시해요. 원하는 옵션의 가격을 확인하면 그 금액도 보여줘요.</p></section></div></div></div></details>
+<details id="v120" data-edition="1.2.0"><summary><span>1.2.0</span>주식 시세와 통신 요금제</summary>
+<div class="edition-body"><div class="reader-controls" hidden role="group" aria-label="1.2.0 보기 방식"><button type="button" aria-pressed="true">원본 보기</button><button type="button" aria-pressed="false">요약본 보기</button></div><figure class="chalk-page"><a class="view-slide" href="shopsearch-slides/120.png" aria-label="1.2.0 · 주가와 통신 요금제 원본 크게 보기"><img src="shopsearch-slides/120.png" alt="1.2.0 · 주가와 통신 요금제" width="3840" height="2160" loading="lazy"></a></figure><div class="lesson-notes"><div class="subjects"><section><h3>주식 가격 알림</h3><p>관심 있는 주식의 가격 변화를 알려주고 매수·매도 시점을 판단할 때 참고할 정보를 제공하는 기능을 검토하고 있어요.</p><small>이용 기획안 · 월 29,000원 요금제</small></section>
+<section><h3>나에게 맞는 통신 요금제</h3><p>필요한 데이터와 통화량, 예산을 말하면 이동통신 3사와 SK 7mobile, KB Liiv M 같은 알뜰폰 요금제를 함께 비교해요.</p><small>이용 기획안 · 무료 연 12회 · 유료 월 10,000원 이상</small></section></div></div></div></details>
+<details id="v121" data-edition="1.2.1"><summary><span>1.2.1</span>중고 판매 도우미</summary>
+<div class="edition-body"><div class="reader-controls" hidden role="group" aria-label="1.2.1 보기 방식"><button type="button" aria-pressed="true">원본 보기</button><button type="button" aria-pressed="false">요약본 보기</button></div><figure class="chalk-page"><a class="view-slide" href="shopsearch-slides/121.png" aria-label="1.2.1 · 중고 판매 도우미 원본 크게 보기"><img src="shopsearch-slides/121.png" alt="1.2.1 · 중고 판매 도우미" width="3840" height="2160" loading="lazy"></a></figure><div class="lesson-notes"><div class="subjects"><section><h3>판매 시점과 예상 가격</h3><p>비슷한 물건의 중고 시세를 살펴보고, 사진에서 확인한 흠집 등 제품 상태를 반영해 예상 판매가와 판매하기 좋은 시기를 알려줘요.</p></section>
 <section><h3>판매 글 다듬기</h3><p>제목과 검색 키워드를 제안하고, 작성한 글의 맞춤법과 빠진 정보, 희망 가격이 시세와 맞는지 함께 확인해요.</p></section>
-<section><h3>잠든 사이에 온 문의 응대</h3><p>미리 정한 내용으로 구매자의 질문에 답하고, 확인이 필요한 부분은 판매자가 일어난 뒤 답하겠다고 남기는 기능이에요.</p><small>이용안 · 중고 판매 도우미 전체 무료 무제한</small></section></div></details>
+<section><h3>잠든 사이에 온 문의 응대</h3><p>미리 정한 내용으로 구매자의 질문에 답하고, 확인이 필요한 부분은 판매자가 일어난 뒤 답하겠다고 남기는 기능이에요.</p><small>이용 기획안 · 중고 판매 도우미 전체 무료 무제한</small></section></div></div></div></details>
 </div></section>
 <section id="prices" class="kiosk" aria-labelledby="feeheading">
 <div class="canopy" aria-hidden="true"></div>
@@ -102,17 +108,39 @@
 <p>추후 버전의 이용 횟수와 요금은 위쪽 개발 노트에서 확인하세요. 기능과 가격은 출시 전에 달라질 수 있어요.</p>
 </div></div>
 </section>
-<section class="records"><h2>테스트 기록과 개인정보 처리방침</h2>
-<div class="recordlinks"><a href="shopsearch-privacy.html">전체 처리방침 ↗</a><a href="shopsearch-privacy-26.html">1.1.0 개발판 ↗</a><a href="shopsearch-privacy-25.html">1.0.2 테스트판 ↗</a><a href="shopsearch-privacy-24.html">1.0.1 테스트판 ↗</a></div>
-<div class="history">
-<details><summary><span class="pill">테스트 기록</span>1.0.1 · 빌드 24</summary>
-<div class="copy"><p>가격 알림과 Google Play 구독, 선택형 온라인 상담 및 답변 신고에서 어떤 정보를 처리하는지 공개했어요.</p><a href="shopsearch-privacy-24.html">1.0.1 처리방침 읽기 →</a></div></details>
-<details><summary><span class="pill">첫 내부 테스트</span>1.0.0 · 빌드 20</summary>
-<div class="copy"><p>상품명과 옵션을 입력해 가격을 조회하고, 구매를 고민할 때 캐릭터와 대화하는 첫 안드로이드 버전을 준비했어요.</p><a href="shopsearch-log.html">첫 웹 화면부터 앱을 만들기까지 →</a></div></details>
-
-</div></section>
-<section class="support" id="contact"><h2>궁금한 점이 있나요?</h2><p>앱 버전과 궁금한 기능을 적어 보내 주세요. 비밀번호나 결제 정보, 자격증 사진은 보내지 마세요.</p><a href="mailto:itnlifecn@gmail.com">itnlifecn@gmail.com ↗</a></section>
-</div></main>
+<section class="museum" id="museum" aria-labelledby="museumhead">
+<span class="admit">무료입장 · 전시실 3곳</span>
+<h2 id="museumhead">숍서치 어린이 박물관</h2>
+<p class="directions">쇼핑 탐정들과 함께 옛날 숍서치를 만나 보세요. 전시실마다 퀴즈를 풀고 관람 수첩에 별 도장을 찍어 보세요.</p>
+<div class="exhibits">
+<article><div class="case"><span>01</span><img width="350" height="519" src="shopsearch-museum-1.png" alt="요리사 복장의 쇼핑 도우미"></div>
+<b class="number">1.0.0 · 빌드 20</b><h3>첫 번째 가격 탐정</h3>
+<p>처음엔 사고 싶은 물건의 이름과 가격을 입력하고, 오늘 꼭 사야 할지 탐정과 의논했어요.</p>
+<details><summary>퀴즈 · 어느 쪽이 쌀까?</summary><div class="labelinfo">9,000원에 배송비가 2,000원인 필통과 무료 배송인 10,000원짜리 필통. 정답은 무료 배송 필통이에요. 1,000원을 아껴요!</div></details>
+<button type="button" class="stamp-button" aria-label="1.0.0 도장" data-stamp="v20" hidden>도장 찍기</button>
+</article>
+<article><div class="case"><span>02</span><img width="348" height="472" src="shopsearch-museum-2.png" alt="쌍안경을 든 정찰대원"></div>
+<b class="number">1.0.1 · 빌드 24</b><h3>알림을 기다려요</h3>
+<p>사고 싶은 물건이 내 예산에 들어오면 알려주는 가격 알림을 준비했어요.</p>
+<details><summary>퀴즈 · 언제 알려 줄까?</summary><div class="labelinfo">12,000원 이하로 알림을 맞췄다면 12,500원과 12,000원 중 언제 울릴까요? 정답은 12,000원이에요. ‘이하’에는 같은 금액도 들어가요.</div></details>
+<button type="button" class="stamp-button" aria-label="1.0.1 도장" data-stamp="v24" hidden>도장 찍기</button>
+</article>
+<article><div class="case"><span>03</span><img width="351" height="472" src="shopsearch-museum-3.png" alt="돋보기를 든 경찰 캐릭터"></div>
+<b class="number">1.0.2 · 빌드 25</b><h3>알림이 몇 개일까?</h3>
+<p>구독하지 않고도 가격 알림을 원하는 만큼 등록해 볼 수 있게 준비한 비공개 테스트판이에요.</p>
+<details><summary>퀴즈 · 몇 개까지 될까?</summary><div class="labelinfo">운동화, 필통, 이어폰에 알림을 하나씩 걸었어요. 물통도 등록할 수 있을까요? 이 테스트판에서는 네 번째 알림도 무료예요.</div></details>
+<button type="button" class="stamp-button" aria-label="1.0.2 도장" data-stamp="v25" hidden>도장 찍기</button>
+</article>
+</div>
+<div class="stampbar" hidden><b>관람 수첩</b><span aria-hidden="true">1</span><span aria-hidden="true">2</span><span aria-hidden="true">3</span><p id="stamp-count" aria-live="polite"></p><button id="reset-stamps" type="button">다시 찍기</button></div>
+<p class="install-info">도장은 이 브라우저에만 남아요. ‘다시 찍기’를 누르면 지워져요. 옛 안드로이드 설치 파일(APK)은 개발용이라 현재 공개 배포를 보류했어요.</p>
+<p class="install-info"><a href="shopsearch-log.html">처음 만들던 날의 이야기 ↗</a><a href="projects.html#shopsearch">옛 화면 19장 보기 ↗</a></p>
+</section>
+<section class="records" id="privacy"><h2>버전별 개인정보 처리방침</h2>
+<div class="recordlinks"><a href="shopsearch-privacy.html">개인정보 처리방침 ↗</a><a href="shopsearch-privacy-26.html">1.1.0 개발판 ↗</a><a href="shopsearch-privacy-25.html">1.0.2 테스트판 ↗</a><a href="shopsearch-privacy-24.html">1.0.1 테스트판 ↗</a></div>
+</section>
+<section class="support" id="contact"><img src="shopsearch-museum-3.png" alt="" width="80" height="100"><div><h2>궁금한 점이 있나요?</h2><p>앱 버전과 궁금한 기능을 적어 보내 주세요. 비밀번호나 결제 정보, 자격증 사진은 보내지 마세요.</p><a href="mailto:itnlifecn@gmail.com">itnlifecn@gmail.com ↗</a></div></section>
+</div><dialog id="enlarge" aria-labelledby="large-title"><div class="zoomhead"><h2 id="large-title">피그마 원본</h2><a href="shopsearch-slides/110a.png" target="_blank" rel="noopener">원본 크기로 열기 ↗</a><button type="button">닫기 ×</button></div><img alt=""></dialog></main>
 <footer><div class="wrap"><a href="index.html">부엉이덕후상사</a><a href="projects.html#shopsearch">숍서치 프로젝트 ↗</a><a href="shopsearch-log.html">개발일지 ↗</a><a href="shopsearch-privacy.html">개인정보 처리방침</a></div></footer>
 </body>
 </html>

@@ -1,0 +1,40 @@
+.museum{margin:70px auto 48px;isolation:isolate;position:relative;background:#e0f3ff;color:#163d4d;border:2px solid #345572;border-radius:24px;padding:38px 5% 30px;overflow:hidden;box-shadow:0 5px #214a5e}
+.museum:before,.museum:after{position:absolute;content:"";z-index:-1;top:87px;right:-30px;width:180px;height:52px;background:#fff;border-radius:80px;box-shadow:-48px 0 white,-12px -36px white,39px -45px white}
+.museum:after{top:226px;left:-133px;transform:scale(.72)}
+.museum .admit{font-weight:800;display:inline-block;background:#ffd859;padding:6px 19px;border:2px solid #173c4b;transform:rotate(-3deg);border-radius:6px;box-shadow:2px 3px #183846;font-size:15px}
+.museum h2{font:700 clamp(37px,5vw,64px)/1.12 Chalk,sans-serif;margin:20px 0 8px;color:#153b56}
+.museum .directions{max-width:620px;margin:0 0 26px;line-height:1.6;font-size:16px}
+.museum .exhibits{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+.museum article{--badge:#ffbb86;position:relative;background:#fffefa;padding:16px 18px 20px;box-shadow:0 5px #b0d3e6;border-radius:16px;border:2px solid #254a62}
+.museum article:nth-child(2){--badge:#b2ebc0}.museum article:nth-child(3){--badge:#dbc9ff}
+.museum .case{display:grid;background:linear-gradient(#ffffff40,transparent),var(--badge);position:relative;place-items:center;min-height:175px;border-radius:12px;overflow:hidden;border:2px solid #254a62}
+.case img{width:auto;height:142px;max-width:90%;object-fit:contain;z-index:1;transform:rotate(-4deg);filter:drop-shadow(1px 4px #0639361f)}
+.case:before{content:"✦";position:absolute;left:12%;top:26%;font-size:28px;color:white;text-shadow:142px 59px 0 #fffeef}
+.case:after{content:"";position:absolute;bottom:-10px;width:58%;height:42px;background:#fff9e2;border-radius:50%;border:2px solid #284760}
+.case span{position:absolute;top:6px;right:9px;color:#233f56;font:700 21px/1.2 Chalk,sans-serif}
+.museum h3{font:700 30px/1.2 Chalk,sans-serif;margin:15px 0 5px}
+.museum article p{font-size:15px;line-height:1.68}
+.museum details{margin-top:15px;border-block:1px dashed #aac0c9}
+.museum summary{font-size:15px;padding:9px 0;gap:8px;line-height:1.4}.museum summary:after{font-size:22px}
+.museum .labelinfo{font-size:14px;color:#41555e;padding-bottom:12px;line-height:1.7}
+.museum .number{display:inline-block;font-size:14px;color:#564930;font-weight:bold;margin-top:15px}
+.museum .stamp-button,.museum a.obtain{display:block;background:#193f55;color:white;border-radius:10px;border:2px solid #193f55;width:100%;text-align:center;font-size:15px;padding:11px 4px;margin-top:12px;cursor:pointer;text-decoration:none;font-weight:700}
+.museum .stamp-button[aria-pressed=true]{color:#862f2d;background:#ffebdd;border:2px dashed #b65540;transform:rotate(-2deg)}
+.museum .stamp-button:hover,.museum a.obtain:hover{color:#ffe291;background:#103344}
+.stampbar{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-top:26px;background:#fff9df;border:2px dashed #b49b61;border-radius:12px;padding:14px 20px}
+.stampbar span{display:grid;place-items:center;border:2px dashed #7d918a;background:#fffdf5;font:700 23px/1 Chalk,sans-serif;width:38px;height:38px;border-radius:100%;color:#5a6f67;transform:rotate(-10deg)}
+.stampbar span.stamped{color:#a03928;border:3px double #b34b3b;background:#fff4e6}
+.stampbar b{font:700 22px/1.2 Chalk,sans-serif}.stampbar p{font-size:15px;flex:1}
+.stampbar button{background:transparent;color:#3e5c61;font:inherit;font-weight:700;font-size:14px;border:0;text-decoration:underline;cursor:pointer;padding:7px}
+.museum .install-info{margin:23px 0 0;padding:0;font-size:15px;line-height:1.75}
+.museum .install-info a{font-weight:700}.museum .install-info a+a{margin-left:15px}
+.classroom .records{margin:54px auto 24px}.recordlinks{gap:10px;padding-bottom:15px}
+.recordlinks a{padding:8px 12px;background:#fffef8;border:1px solid #cfcbb4;border-radius:7px;font-size:15px;text-decoration:none}
+.recordlinks a:first-child{color:#fff;background:#194e42;border-color:#194e42}
+.classroom .support{padding:25px 4%;margin:22px auto 34px}.classroom .support h2{margin-bottom:0}
+.classroom .support img{width:74px;height:auto}
+.classroom .support a{font-weight:800}
+@media(max-width:950px){.museum .exhibits{gap:10px}.museum{padding:27px 3%}.museum article{padding:11px}.museum h3{font-size:25px}}
+@media(max-width:760px){.museum{margin:49px 0 32px;padding:24px 5%;border-radius:17px}.museum .exhibits{grid-template-columns:1fr;gap:19px}.museum .directions{font-size:15px}.museum .case{min-height:151px}.case img{height:127px}.museum h3{font-size:28px}.museum article{padding:15px}.museum:before{right:-114px;top:22px;transform:scale(.5)}.museum .admit{font-size:13px}.stampbar{padding:12px;gap:9px}.stampbar b{width:100%}.stampbar p{order:5;flex:0 0 100%;font-size:14px}.stampbar button{margin-left:auto}.museum .install-info{font-size:14px}.classroom .recordlinks{display:grid;grid-template-columns:repeat(2,1fr);gap:9px}.classroom .records .recordlinks a{font-size:14px;justify-content:center;padding:7px}.classroom .support img{width:55px}.classroom .records{margin:43px auto 17px}.classroom footer .wrap{display:grid;grid-template-columns:repeat(2,1fr);gap:13px;font-size:14px}}
+@media(max-width:350px){.classroom .recordlinks{grid-template-columns:1fr}.museum .install-info a{display:block}.museum .install-info a+a{margin-left:0}}
+
