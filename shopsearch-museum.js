@@ -116,8 +116,42 @@ function installOwlFlag(photo) {
   hall.insertBefore(flag,photo.nextSibling);
 
   // Match object-fit: cover and object-position: 56% top at every viewport size.
+  const trigger=hall.querySelector('.flag-tap');
+  const figures=Array.from(document.querySelectorAll('#museum .case img'));
+  if(trigger && figures.length) {
+    trigger.hidden=false;
+    let taps=0, lastTap=-Infinity, nextFigure=0;
+    trigger.addEventListener('click',()=>{
+      if(hall.querySelector('.escapee')) return;
+      const now=performance.now();
+      taps=now-lastTap<2000 ? taps+1 : 1;
+      lastTap=now;
+      if(taps<3) return;
+      taps=0;
+      const original=figures[nextFigure++ % figures.length];
+      const guest=original.cloneNode(false);
+      guest.className='escapee';
+      guest.alt='';
+      guest.removeAttribute('width');
+      guest.removeAttribute('height');
+      guest.setAttribute('aria-hidden','true');
+      hall.append(guest);
+      original.style.visibility='hidden';
+      function returnHome(){
+        original.style.removeProperty('visibility');
+        guest.remove();
+      }
+      setTimeout(returnHome,reduced.matches?2400:7100);
+    });
+  }
   function align() {
     const scale = Math.max(photo.clientWidth/photo.naturalWidth,photo.clientHeight/photo.naturalHeight);
+    if(trigger) {
+      trigger.style.left=((x+44)*scale+(photo.clientWidth-photo.naturalWidth*scale)*.56)+'px';
+      trigger.style.top=((y+65)*scale)+'px';
+      trigger.style.width=112*scale+'px';
+      trigger.style.height=121*scale+'px';
+    }
     flag.style.left = (x*scale + (photo.clientWidth-photo.naturalWidth*scale)*.56)+'px';
     flag.style.top = (y*scale)+'px';
     flag.style.width = (width*scale)+'px';
