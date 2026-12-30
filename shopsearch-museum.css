@@ -118,3 +118,27 @@
 }
 
 .portico .owl-flag{position:absolute;pointer-events:none}
+
+/* Keep the walkway below the controls, including on narrow phones. */
+#museum .portico{height:auto;aspect-ratio:4/3;container-type:inline-size}
+@media(max-width:700px){#museum .portico{height:clamp(420px,130vw,590px);aspect-ratio:auto}}
+#museum .entry{bottom:19%;z-index:2}
+.portico .grounds{position:absolute;inset:0;overflow:hidden;pointer-events:none}
+.grounds>*{position:absolute;left:0;animation:cross-court 34s linear infinite both}
+.grounds .service-van{width:clamp(90px,16%,208px);aspect-ratio:2;bottom:.7%;background:url(museum-service.png) center/contain no-repeat;filter:drop-shadow(0 3px 1px #331f1180);animation-delay:1.5s}
+.grounds .staff{bottom:5%;height:11%;aspect-ratio:4/5;animation-name:walk-court;animation-delay:10s}
+.grounds .returning{bottom:3.8%;animation-delay:18s;animation-direction:normal;scale:-1 1;animation-name:walk-back}
+.staff i,.grounds .jet,.flyby i{background-image:url(museum-visitors.png);background-repeat:no-repeat}
+.staff i{display:block;width:100%;height:100%;background-size:208.333% 166.667%;background-position:left bottom;filter:drop-shadow(1px 2px 1px #2b170a88);animation:stride .62s ease-in-out infinite}
+.returning i{background-position:right bottom;animation-duration:.7s}
+.grounds .jet{top:17%;width:clamp(34px,5%,68px);aspect-ratio:4/3;background-size:208.333% 277.778%;background-position:right top;opacity:.8;animation-name:flight;animation-duration:42s;animation-delay:7s}
+.grounds .flyby{width:clamp(40px,6%,88px);height:7%;top:20%;animation-name:flight;animation-duration:19s;animation-delay:.5s}
+.flyby i{position:absolute;left:0;top:0;width:62%;aspect-ratio:4/3;background-position:left top;background-size:208.333% 277.778%;animation:wingbeat .48s ease-in-out infinite;transform-origin:46% 68%}
+.flyby i+i{left:50%;top:40%;width:48%;animation-delay:-.12s}
+@keyframes cross-court{0%{transform:translateX(-110%)}23%,100%{transform:translateX(101cqw)}}
+@keyframes walk-court{0%{transform:translateX(-110%)}45%,100%{transform:translateX(101cqw)}}
+@keyframes walk-back{0%{left:101%}45%,100%{left:-15%}}
+@keyframes stride{50%{transform:translateY(-2%) scaleX(.92)}}
+@keyframes flight{0%{transform:translate(-120%,0)}34%,100%{transform:translate(101cqw,-4cqw)}}
+@keyframes wingbeat{50%{transform:scaleY(.48) rotate(7deg)}}
+@media(prefers-reduced-motion:reduce){.portico .grounds{display:none}}
