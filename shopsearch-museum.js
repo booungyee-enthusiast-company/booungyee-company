@@ -222,3 +222,23 @@ for (const greeter of document.querySelectorAll('.welcomers button')) {
     resetGreeting = setTimeout(() => greeter.classList.remove('greeting'), 760);
   });
 }
+
+const hosts = Array.from(document.querySelectorAll('.welcomers button[data-cast]'));
+const costumes = [
+  ['moa','모아 셰프', '0% center'],
+  ['fox','딱이 정찰대원','50% 50%'],
+  ['owl','두루 경장','100% 100%']
+];
+let shift = 0;
+if (hosts.length === costumes.length && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
+  setInterval(() => {
+    if (document.hidden || hosts.some(b=>b.matches(':hover,:focus') || b.classList.contains('greeting'))) return;
+    shift = (shift+1) % costumes.length;
+    hosts.forEach((button,i) => {
+      const [cast,name,place] = costumes[(i+shift)%costumes.length];
+      button.dataset.cast = cast;
+      button.style.setProperty('--place',place);
+      button.setAttribute('aria-label',name+' 인사하기');
+    });
+  }, 16000);
+}

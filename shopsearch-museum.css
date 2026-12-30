@@ -122,7 +122,7 @@
 /* Keep the walkway below the controls, including on narrow phones. */
 #museum .portico{height:auto;aspect-ratio:4/3;container-type:inline-size}
 @media(max-width:700px){#museum .portico{height:clamp(420px,130vw,590px);aspect-ratio:auto}}
-#museum .entry{bottom:19%;z-index:2}
+#museum .entry{bottom:27%;z-index:2}
 .portico .grounds{position:absolute;inset:0;overflow:hidden;pointer-events:none}
 .grounds>*{position:absolute;left:0;animation:cross-court 34s linear infinite both}
 .grounds .service-van{height:12.5%;aspect-ratio:2;bottom:.7%;background:url(museum-service.png) center/contain no-repeat;filter:drop-shadow(0 3px 1px #331f1180);animation-delay:1.5s}
@@ -261,3 +261,14 @@
   75%{transform:translateY(-5%) rotate(-3deg) scaleY(.88)}
 }
 @media(prefers-reduced-motion:reduce){.portico .mascot-route,.marcher i{animation:none}}
+
+#museum .welcomers button[data-cast="fox"]{--place:50% 50%}
+#museum .welcomers button[data-cast="owl"]{--place:100% 100%}
+#museum .welcomers :is([data-cast="fox"],[data-cast="owl"])::before,
+#museum .welcomers :is([data-cast="fox"],[data-cast="owl"])::after{
+  background-image:url(museum-parade.png);
+  background-size:300% 300%;
+  background-position:var(--place);
+}
+#museum .welcomers button[data-cast="moa"]::before,
+#museum .welcomers button[data-cast="moa"]::after{background-position:0% center}
