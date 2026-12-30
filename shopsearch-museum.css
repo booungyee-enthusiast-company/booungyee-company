@@ -222,35 +222,42 @@
   #museum .welcomers button,#museum .welcomers button::after{animation:none}
   #museum .welcomers button.greeting{filter:drop-shadow(0 0 5px gold)}
 }
-
-/* One costumed visitor per crossing. Change costumes only beyond the frame. */
+/* A single moving row keeps the gaps constant across the steps. */
 .portico .mascot-route{
-  height:12%;aspect-ratio:3/4;bottom:1.8%;
-  animation:mascot-cross 18s 3s linear infinite both;
-  filter:drop-shadow(1px 3px 2px #31200f70)
+  display:flex;align-items:end;gap:1.7cqw;width:max-content;
+  bottom:1%;pointer-events:none;animation:parade-pass 34s 2s linear infinite both;
 }
-.mascot-route i{
-  display:block;width:100%;height:100%;transform-origin:50% bottom;
-  background:url(museum-parade.png) no-repeat 50% 0/300% 300%;
-  animation:mascot-outfit 162s 3s steps(1,end) infinite both,mascot-step .82s ease-in-out infinite
+.marcher{
+  position:relative;width:8.8cqw;aspect-ratio:3/4;flex:none;
+  filter:drop-shadow(1px 2px 1px #32160466);
 }
-@keyframes mascot-cross{
-  0%{transform:translateX(-115%)}
-  49%,100%{transform:translateX(103cqw)}
+.marcher i{
+  position:absolute;inset:0;
+  background:url(museum-parade.png) var(--outfit) / 300% 300% no-repeat;
+  transform-origin:50% 76%;
+  animation:parade-sway 1.18s var(--beat) ease-in-out infinite;
 }
-@keyframes mascot-outfit{
-  0%{background-position:50% 0}
-  11.1111%{background-position:100% 0}
-  22.2222%{background-position:0 0}
-  33.3333%{background-position:0 50%}
-  44.4444%{background-position:50% 100%}
-  55.5556%{background-position:100% 50%}
-  66.6667%{background-position:0 100%}
-  77.7778%{background-position:50% 50%}
-  88.8889%,100%{background-position:100% 100%}
+.marcher i:first-child{clip-path:inset(0 0 18% 0)}
+.marcher i:nth-child(2){
+  clip-path:inset(79% 50% 0 0);transform-origin:34% 80%;
+  animation-name:parade-foot;
 }
-@keyframes mascot-step{
-  0%,100%{transform:rotate(-5deg)}
-  25%,75%{transform:translateY(-4%)}
-  50%{transform:rotate(5deg)}
+.marcher i:nth-child(3){
+  clip-path:inset(79% 0 0 49%);transform-origin:66% 80%;
+  animation-name:parade-foot;animation-delay:calc(var(--beat) - .59s);
 }
+@keyframes parade-pass{
+  0%{transform:translateX(-102%)}
+  58%,100%{transform:translateX(102cqw)}
+}
+@keyframes parade-sway{
+  0%,100%{transform:rotate(-4deg)}
+  25%,75%{transform:translateY(-2%)}
+  50%{transform:rotate(4deg)}
+}
+@keyframes parade-foot{
+  0%,100%{transform:translateX(9%) rotate(-9deg)}
+  50%{transform:translateX(-9%) rotate(9deg)}
+  75%{transform:translateY(-5%) rotate(-3deg) scaleY(.88)}
+}
+@media(prefers-reduced-motion:reduce){.portico .mascot-route,.marcher i{animation:none}}
