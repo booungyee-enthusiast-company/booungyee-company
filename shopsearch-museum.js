@@ -54,10 +54,12 @@ for (const exhibit of document.querySelectorAll('.artifact')) {
 function ageDrives(exhibits) {
   const versions = [...new Set(exhibits.map(item => item.dataset.version))]
     .sort((a,b) => b.localeCompare(a, 'en', {numeric:true}));
+  // One step per newer release, capped at the last of the 50 preview stages.
+  const ranks = new Map(versions.map((version, rank) => [version, rank]));
   for (const item of exhibits) {
-    const age = versions.indexOf(item.dataset.version);
-    const wear = Math.min(1, age * 0.46);
-    item.style.setProperty('--wear', String(wear));
+    const age = Math.min(49, ranks.get(item.dataset.version)) / 49;
+    item.style.setProperty('--age', age.toFixed(5));
+    item.style.setProperty('--shine', (1 - age).toFixed(5));
   }
 }
 ageDrives(Array.from(document.querySelectorAll('.artifact[data-version]')));

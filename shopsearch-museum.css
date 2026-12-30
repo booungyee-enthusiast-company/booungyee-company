@@ -81,10 +81,8 @@
 #museum #vault-title{color:#fff1d7;margin:9px auto 12px}
 #first-apk>p{color:#e4cdb6;font-size:15px;max-width:580px}
 .vault{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,233px),1fr));max-width:1080px;margin:0 auto;align-items:start}
-.drive{aspect-ratio:3/4;background:url(museum-drives.png) left center/200% 100% no-repeat}
-.artifact .drive{position:relative;background-position:right center}
-.artifact .drive::after{content:"";position:absolute;inset:0;background:url(museum-drives.png) left center/200% 100% no-repeat;opacity:var(--wear,0);clip-path:inset(19% 28% 34% 27% round 4%)}
-.artifact .drive::before{content:"";position:absolute;inset:0;z-index:1;clip-path:inset(19% 28% 34% 27% round 4%);opacity:var(--wear,0);background:repeating-linear-gradient(128deg,transparent 0 13px,#fff6cf40 14px,transparent 15px 26px,#24160844 27px,transparent 28px 43px);mix-blend-mode:soft-light}
+.vault .drive,.vault .disc:before{background:url(museum-drives.png) right center/200% 100% no-repeat}
+.vault .drive{position:relative;aspect-ratio:3/4;width:100%}.vault .disc,.vault .disc:before,.vault .disc:after,.vault .disc i{position:absolute;inset:0;clip-path:inset(19% 28% 34% 27% round 4%)}.vault .disc:before,.vault .disc:after{content:""}.vault .disc:before{background-position:left center;opacity:var(--age,0)}.vault .disc:after{background:linear-gradient(120deg,transparent 32%,#ffffff8c 40%,transparent 46%),radial-gradient(circle at 39% 28%,white,transparent 13%);opacity:var(--shine,1);mix-blend-mode:screen}.vault .disc i{background:repeating-linear-gradient(129deg,transparent 0 5%,#20120880 5.2%,#ffeacc70 5.4%,transparent 5.6% 8%),linear-gradient(#3c241255,#21140888);opacity:var(--age,0);mix-blend-mode:multiply}
 .brass{position:relative;margin:-3% auto 17px;width:82%;padding:13px 4px;background:linear-gradient(120deg,#c39454,#ffe7ad 42%,#d0a365);border:4px double #765427;color:#342012;box-shadow:0 5px 10px #0008}
 .brass h4{font:700 26px/1.25 Batang,serif;margin:4px auto}
 #first-apk .brass p{margin:0;font-size:14px;letter-spacing:.04em}
