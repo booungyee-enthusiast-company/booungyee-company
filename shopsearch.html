@@ -12,7 +12,7 @@
 <link rel="stylesheet" href="shopsearch-class.css">
 <link rel="stylesheet" href="shopsearch-store.css">
 <link rel="stylesheet" href="shopsearch-archive.css">
-<link rel="stylesheet" href="shopsearch-museum.css">
+<link rel="stylesheet" href="shopsearch-museum.css?v=22">
 <script defer src="shopsearch-originals.js"></script>
 <script defer src="shopsearch-museum.js"></script>
 </head>
@@ -109,12 +109,15 @@
 </div></div>
 </section>
 <section class="museum" id="museum" aria-labelledby="museumhead">
-<span class="admit">무료입장 · 전시실 3곳</span>
-<h2 id="museumhead">숍서치 어린이 박물관</h2>
+<div class="portico">
+<img src="museum-sunset.png" width="3840" height="2880" alt="노을 아래 조각으로 장식한 삼각 지붕과 긴 돌기둥이 늘어선 박물관 정면">
+<div class="inscription"><small>SHOPSEARCH　·　MUSEUM</small><h2 id="museumhead">숍서치 어린이 박물관</h2></div>
+<div class="entry"><a href="#rooms">전시실 입장　↓</a><a href="#first-apk">첫 버전 APK 받기</a></div></div>
+<div id="rooms"><small>상설 전시　 /　 01 — 03</small><h3>숍서치의 첫걸음</h3>
 <p class="directions">쇼핑 탐정들과 함께 옛날 숍서치를 만나 보세요. 전시실마다 퀴즈를 풀고 관람 수첩에 별 도장을 찍어 보세요.</p>
-<div class="exhibits">
+</div><div class="exhibits">
 <article><div class="case"><span>01</span><img width="350" height="519" src="shopsearch-museum-1.png" alt="요리사 복장의 쇼핑 도우미"></div>
-<b class="number">1.0.0 · 빌드 20</b><h3>첫 번째 가격 탐정</h3>
+<b class="number">1.0.0 · 빌드 22</b><h3>첫 번째 가격 탐정</h3>
 <p>처음엔 사고 싶은 물건의 이름과 가격을 입력하고, 오늘 꼭 사야 할지 탐정과 의논했어요.</p>
 <details><summary>퀴즈 · 어느 쪽이 쌀까?</summary><div class="labelinfo">9,000원에 배송비가 2,000원인 필통과 무료 배송인 10,000원짜리 필통. 정답은 무료 배송 필통이에요. 1,000원을 아껴요!</div></details>
 <button type="button" class="stamp-button" aria-label="1.0.0 도장" data-stamp="v20" hidden>도장 찍기</button>
@@ -133,7 +136,8 @@
 </article>
 </div>
 <div class="stampbar" hidden><b>관람 수첩</b><span aria-hidden="true">1</span><span aria-hidden="true">2</span><span aria-hidden="true">3</span><p id="stamp-count" aria-live="polite"></p><button id="reset-stamps" type="button">다시 찍기</button></div>
-<p class="install-info">도장은 이 브라우저에만 남아요. ‘다시 찍기’를 누르면 지워져요. 옛 안드로이드 설치 파일(APK)은 개발용이라 현재 공개 배포를 보류했어요.</p>
+<section id="first-apk"><small>소장품　 /　 001</small><h3>숍서치 1.0.0 · 빌드 22</h3><p>첫 버전에서 마지막으로 만든 안드로이드 테스트 파일이에요. 개발용 디버그 서명이며 Google Play 배포판과 별도로 설치돼요.</p><a download href="museum-files/ShopSearch-1.0.0-v22.apk">APK 다운로드　↓　7.44 MB</a></section>
+<p class="install-info">도장은 이 브라우저에만 남아요. ‘다시 찍기’를 누르면 지워져요. </p>
 <p class="install-info"><a href="shopsearch-log.html">처음 만들던 날의 이야기 ↗</a><a href="projects.html#shopsearch">옛 화면 19장 보기 ↗</a></p>
 </section>
 <section class="records" id="privacy"><h2>버전별 개인정보 처리방침</h2>

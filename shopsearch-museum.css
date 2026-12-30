@@ -38,3 +38,36 @@
 @media(max-width:760px){.museum{margin:49px 0 32px;padding:24px 5%;border-radius:17px}.museum .exhibits{grid-template-columns:1fr;gap:19px}.museum .directions{font-size:15px}.museum .case{min-height:151px}.case img{height:127px}.museum h3{font-size:28px}.museum article{padding:15px}.museum:before{right:-114px;top:22px;transform:scale(.5)}.museum .admit{font-size:13px}.stampbar{padding:12px;gap:9px}.stampbar b{width:100%}.stampbar p{order:5;flex:0 0 100%;font-size:14px}.stampbar button{margin-left:auto}.museum .install-info{font-size:14px}.classroom .recordlinks{display:grid;grid-template-columns:repeat(2,1fr);gap:9px}.classroom .records .recordlinks a{font-size:14px;justify-content:center;padding:7px}.classroom .support img{width:55px}.classroom .records{margin:43px auto 17px}.classroom footer .wrap{display:grid;grid-template-columns:repeat(2,1fr);gap:13px;font-size:14px}}
 @media(max-width:350px){.classroom .recordlinks{grid-template-columns:1fr}.museum .install-info a{display:block}.museum .install-info a+a{margin-left:0}}
 
+
+/* Museum entrance and gallery */
+#museum{background:#f7f1e5;border:0;border-radius:0;box-shadow:none;color:#39271d;padding:0 5% 36px}
+#museum:before,#museum:after,.museum .case:before,.museum .case:after{display:none}
+.portico{position:relative;display:grid;place-items:center;margin:0 -5.556%;height:clamp(470px,57vw,780px);overflow:hidden;background:#efc69e}
+.portico>img{position:absolute;width:100%;height:100%;inset:0;object-fit:cover;object-position:50% bottom}
+.inscription{position:absolute;top:9%;text-align:center;color:#342317;width:100%}
+#museum small{font:bold 12px/1.5 Georgia,serif;letter-spacing:.18em}
+#museum h2{font:700 clamp(28px,4.4vw,62px)/1.25 Batang,serif;letter-spacing:-.055em;color:inherit;margin:7px 0}
+.entry{position:absolute;bottom:9%;display:flex;gap:10px;justify-content:center}
+.entry a,#first-apk a{display:inline-block;text-decoration:none;color:#ffedc5;background:#352218;border:1px solid #dfba79;box-shadow:0 2px 12px #28160842;padding:13px 23px;font-weight:bold;font-size:15px}
+.entry a+a{background:#fff3d8;color:#38210d}
+.entry a:hover,#first-apk a:hover{background:#7c3823;color:white}
+#rooms,#first-apk{padding:44px 0 10px;text-align:center}
+#museum .directions{margin:10px auto 20px}
+#museum h3{font:700 clamp(22px,2.2vw,32px)/1.45 Batang,serif;color:#39271d;margin:10px 0}
+#museum article{background:transparent;border:0;border-radius:0;box-shadow:none;padding:0 6px}
+#museum .case{background:radial-gradient(ellipse at top,#967757,#362319 80%);border:6px double #bf995e;border-radius:160px 160px 0 0;min-height:238px}
+#museum .case img{transform:none;filter:drop-shadow(0 12px 12px #170b08aa);height:160px}
+#museum .case span{top:auto;bottom:3px;color:#f7dbab;font:18px Georgia}
+#museum .stamp-button{background:#443224;border:1px solid #a5865b;border-radius:2px}
+#museum .stamp-button[aria-pressed=true]{color:#ffe997}
+#museum .stampbar{border-radius:0;background:#fffbf1}
+#first-apk{border-block:1px solid #bfa980;margin-top:35px;padding:32px 0}
+#first-apk p{max-width:530px;margin:12px auto 20px;line-height:1.8}
+@media(max-width:700px){
+.portico{height:clamp(440px,125vw,590px)}
+.inscription{top:8%}
+.entry{bottom:6%;gap:5px}
+.entry a{font-size:13px;padding:12px 10px}
+#museum .exhibits{gap:44px}
+#museum .case{max-width:300px;margin:auto}
+}
