@@ -49,3 +49,15 @@ for (const exhibit of document.querySelectorAll('.artifact')) {
     link.focus({preventScroll:true});
   });
 }
+
+// The development and Play builds use different numbering, so age by release version.
+function ageDrives(exhibits) {
+  const versions = [...new Set(exhibits.map(item => item.dataset.version))]
+    .sort((a,b) => b.localeCompare(a, 'en', {numeric:true}));
+  for (const item of exhibits) {
+    const age = versions.indexOf(item.dataset.version);
+    const wear = Math.min(1, age * 0.46);
+    item.style.setProperty('--wear', String(wear));
+  }
+}
+ageDrives(Array.from(document.querySelectorAll('.artifact[data-version]')));
