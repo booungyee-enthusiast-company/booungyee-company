@@ -76,14 +76,40 @@ function installOwlFlag(photo) {
   const flag = document.createElement('canvas');
   flag.className = 'owl-flag';
   flag.setAttribute('aria-hidden','true');
-  const x = 818, y = 148, width = 124, height = 102;
+  const x = 819, y = 148, width = 124, height = 166;
   flag.width = width;
   flag.height = height;
   const ctx = flag.getContext('2d');
   if (!ctx || photo.naturalWidth !== 1448 || photo.naturalHeight !== 1086) return;
-  ctx.drawImage(photo,x,y,width,height,0,0,width,height);
-  const original = ctx.getImageData(0,0,width,height);
-  const frame = ctx.createImageData(width,height);
+  // Separate the dark cloth from the peach sky, retaining the owl and gold stitching.
+  const cloth = document.createElement('canvas');
+  cloth.width = width;
+  cloth.height = height;
+  const fabric = cloth.getContext('2d');
+  if (!fabric) return;
+  fabric.drawImage(photo,x,y,width,height,0,0,width,height);
+  const pixels = fabric.getImageData(0,0,width,height);
+  const sky = ctx.createImageData(width,height);
+  sky.data.set(pixels.data);
+  for (let i=3;i<pixels.data.length;i+=4) pixels.data[i]=0;
+  for (let row=14;row<98;row++) {
+    const offset=row*width*4;
+    let left=0, right=105;
+    while (left<right && pixels.data[offset+left*4]>185) left++;
+    while (right>=left && pixels.data[offset+right*4]>185) right--;
+    if (left>right) continue;
+    for (let col=left;col<=right;col++) {
+      const p=offset+col*4;
+      const edge=Math.min(col-left,right-col);
+      const blend=Math.min(1,edge/2);
+      for (let c=0;c<3;c++) {
+        const ambient=pixels.data[offset+112*4+c];
+        sky.data[p+c]=ambient*blend+pixels.data[p+c]*(1-blend);
+      }
+      pixels.data[p+3]=255*blend;
+    }
+  }
+  fabric.putImageData(pixels,0,0);
   hall.insertBefore(flag,photo.nextSibling);
 
   // Match object-fit: cover and object-position: 56% top at every viewport size.
@@ -98,36 +124,30 @@ function installOwlFlag(photo) {
   align();
 
   function ripple(time, strength) {
-    for (let col=0;col<width;col++) {
-      const distance = col/100;
-      const motion = strength * Math.min(1,distance) * Math.min(1,(width-1-col)/22);
-      const phase = time*5 - distance*6.6;
-      const lift = motion*(6*Math.sin(phase)+1.6*Math.sin(phase*2.2));
-      const shade = 1 + motion*.14*Math.cos(phase);
-      for (let row=0;row<height;row++) {
-        const edge = Math.min(1,row/13,(height-1-row)/13);
-        const source = row - lift*edge;
-        const pos = (row*width+col)*4;
-        const a = (Math.floor(source)*width+col)*4;
-        const b = Math.min(a+width*4,original.data.length-4);
-        const fraction = source-Math.floor(source);
-        const light = original.data[a]>185 ? 1 : shade;
-        for (let c=0;c<3;c++) {
-          frame.data[pos+c] = light*((1-fraction)*original.data[a+c]+fraction*original.data[b+c]);
-        }
-        frame.data[pos+3] = 255;
-      }
+    ctx.putImageData(sky,0,0);
+    const slack=1-strength;
+    // Keep the hoist fixed. The free end falls and folds inward as wind fades.
+    for (let col=0;col<104;col++) {
+      const t=col/100;
+      const phase=time*5-t*6.6;
+      const fold=slack*(1-Math.cos(t*18));
+      const dx=col*(1-.66*slack)+1.4*fold;
+      const dy=slack*(67*t+5*Math.sin(t*3.14))+
+        strength*t*(7*Math.sin(phase)+1.6*Math.sin(phase*2.2));
+      const stripWidth=1-.66*slack+.252*slack*Math.sin(t*18);
+      ctx.filter='brightness('+(1-.23*fold+.12*strength*t*Math.cos(phase))+')';
+      ctx.drawImage(cloth,col,0,1,100,dx,dy,stripWidth+.35,100-12*t*slack);
     }
-    ctx.putImageData(frame,0,0);
+    ctx.filter='none';
   }
 
   let visible=false, timer, animation;
   function rest() {
-    flag.hidden=true;
+    ripple(0,0);
     clearTimeout(timer);
     cancelAnimationFrame(animation);
     if (visible && !document.hidden && !reduced.matches) {
-      timer=setTimeout(gust,1800+Math.random()*4200);
+      timer=setTimeout(gust,1400+Math.random()*3000);
     }
   }
   function gust() {
@@ -138,7 +158,7 @@ function installOwlFlag(photo) {
       if (elapsed>=duration) return rest();
       const strength=Math.sin(Math.PI*elapsed/duration)**2;
       ripple(elapsed/1000,strength);
-      flag.hidden=false;
+
       animation=requestAnimationFrame(wave);
     }
     animation=requestAnimationFrame(wave);
