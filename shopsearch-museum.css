@@ -116,3 +116,5 @@
   mask-image:radial-gradient(ellipse at 24% 70%,black 8%,transparent 37%),radial-gradient(ellipse at 79% 64%,black 8%,transparent 32%),radial-gradient(ellipse at 49% 73%,#0009,transparent 55%);
   opacity:var(--dust,0)
 }
+
+.portico .owl-flag{position:absolute;pointer-events:none}

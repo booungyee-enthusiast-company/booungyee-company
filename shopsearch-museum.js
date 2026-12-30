@@ -68,3 +68,91 @@ function ageDrives(exhibits) {
   }
 }
 ageDrives(Array.from(document.querySelectorAll('.artifact[data-version]')));
+
+// Animate a small patch of the original sky. The pole stays fixed at x=818.
+function installOwlFlag(photo) {
+  const hall = photo.parentElement;
+  const reduced = window.matchMedia('(prefers-reduced-motion: reduce)');
+  const flag = document.createElement('canvas');
+  flag.className = 'owl-flag';
+  flag.setAttribute('aria-hidden','true');
+  const x = 818, y = 148, width = 124, height = 102;
+  flag.width = width;
+  flag.height = height;
+  const ctx = flag.getContext('2d');
+  if (!ctx || photo.naturalWidth !== 1448 || photo.naturalHeight !== 1086) return;
+  ctx.drawImage(photo,x,y,width,height,0,0,width,height);
+  const original = ctx.getImageData(0,0,width,height);
+  const frame = ctx.createImageData(width,height);
+  hall.insertBefore(flag,photo.nextSibling);
+
+  // Match object-fit: cover and object-position: 56% top at every viewport size.
+  function align() {
+    const scale = Math.max(photo.clientWidth/photo.naturalWidth,photo.clientHeight/photo.naturalHeight);
+    flag.style.left = (x*scale + (photo.clientWidth-photo.naturalWidth*scale)*.56)+'px';
+    flag.style.top = (y*scale)+'px';
+    flag.style.width = (width*scale)+'px';
+    flag.style.height = (height*scale)+'px';
+  }
+  new ResizeObserver(align).observe(photo);
+  align();
+
+  function ripple(time, strength) {
+    for (let col=0;col<width;col++) {
+      const distance = col/100;
+      const motion = strength * Math.min(1,distance) * Math.min(1,(width-1-col)/22);
+      const phase = time*5 - distance*6.6;
+      const lift = motion*(6*Math.sin(phase)+1.6*Math.sin(phase*2.2));
+      const shade = 1 + motion*.14*Math.cos(phase);
+      for (let row=0;row<height;row++) {
+        const edge = Math.min(1,row/13,(height-1-row)/13);
+        const source = row - lift*edge;
+        const pos = (row*width+col)*4;
+        const a = (Math.floor(source)*width+col)*4;
+        const b = Math.min(a+width*4,original.data.length-4);
+        const fraction = source-Math.floor(source);
+        const light = original.data[a]>185 ? 1 : shade;
+        for (let c=0;c<3;c++) {
+          frame.data[pos+c] = light*((1-fraction)*original.data[a+c]+fraction*original.data[b+c]);
+        }
+        frame.data[pos+3] = 255;
+      }
+    }
+    ctx.putImageData(frame,0,0);
+  }
+
+  let visible=false, timer, animation;
+  function rest() {
+    flag.hidden=true;
+    clearTimeout(timer);
+    cancelAnimationFrame(animation);
+    if (visible && !document.hidden && !reduced.matches) {
+      timer=setTimeout(gust,1800+Math.random()*4200);
+    }
+  }
+  function gust() {
+    const start=performance.now();
+    const duration=3200+Math.random()*3500;
+    function wave(now) {
+      const elapsed=Math.max(0,now-start);
+      if (elapsed>=duration) return rest();
+      const strength=Math.sin(Math.PI*elapsed/duration)**2;
+      ripple(elapsed/1000,strength);
+      flag.hidden=false;
+      animation=requestAnimationFrame(wave);
+    }
+    animation=requestAnimationFrame(wave);
+  }
+  new IntersectionObserver(([entry])=>{
+    visible=entry.isIntersecting;
+    rest();
+  }).observe(hall);
+  reduced.addEventListener('change',rest);
+  document.addEventListener('visibilitychange',rest);
+  rest();
+}
+const entrancePhoto=document.querySelector('.portico > img');
+if (entrancePhoto) {
+  if (entrancePhoto.complete) installOwlFlag(entrancePhoto);
+  else entrancePhoto.addEventListener('load',()=>installOwlFlag(entrancePhoto),{once:true});
+}
