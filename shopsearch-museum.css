@@ -184,3 +184,40 @@
   74%{transform:translate(20cqw,42%) rotate(9deg) scale(1.15)}
 }
 @media(prefers-reduced-motion:reduce){.portico .escapee{animation:none;transform:translateX(-50%)}}
+
+/* Plush greeters stand just above the foreground walkway. */
+.portico .welcomers{position:absolute;inset:0;pointer-events:none}
+#museum .welcomers button{
+  --place:0%;--delay:0s;
+  position:absolute;bottom:6.1%;left:17%;height:16%;aspect-ratio:2/3;
+  background:transparent;border:0;padding:0;margin:0;min-width:0;width:auto;
+  pointer-events:auto;cursor:pointer;transform-origin:50% 100%;
+  animation:welcome-bow 8s var(--delay) ease-in-out infinite;
+  filter:drop-shadow(1px 3px 2px #28100273);
+}
+#museum .welcomers button:nth-child(2){--place:50%;--delay:-5s;left:29%;bottom:6.6%}
+#museum .welcomers button:nth-child(3){--place:100%;--delay:-2.5s;left:76%}
+.welcomers button::before,.welcomers button::after{
+  content:"";position:absolute;inset:0;
+  background:url(museum-welcome.png) var(--place) center/300% 100% no-repeat;
+}
+.welcomers button::before{clip-path:polygon(0 0,100% 0,100% 100%,0 100%,0 56%,21% 58%,29% 50%,26% 42%,0 41%)}
+.welcomers button::after{
+  clip-path:polygon(0 40%,26% 41%,30% 51%,22% 59%,0 57%);
+  transform-origin:23% 55%;animation:welcome-wave 8s var(--delay) ease-in-out infinite
+}
+#museum .welcomers button:focus-visible{outline:3px solid #fff6ce;border-radius:35%}
+#museum .welcomers button.greeting{animation:welcome-hop .75s ease-out}
+#museum .welcomers .greeting::after{animation:welcome-wave .75s ease-in-out}
+@keyframes welcome-wave{0%,5%,23%,100%{transform:rotate(0)}9%,17%{transform:rotate(15deg)}13%,21%{transform:rotate(-8deg)}}
+@keyframes welcome-bow{0%,24%,100%{transform:rotate(0)}10%{transform:rotate(5deg)}18%{transform:rotate(-3deg)}}
+@keyframes welcome-hop{0%,100%{transform:none}14%{transform:scale(1.06,.9)}40%{transform:translateY(-28%) rotate(-8deg)}68%{transform:scale(1.1,.87)}82%{transform:translateY(-6%)}}
+@media(max-width:700px){
+  #museum .welcomers button{height:min(15%,20cqw);left:4%}
+  #museum .welcomers button:nth-child(2){left:19%}
+  #museum .welcomers button:nth-child(3){left:79%}
+}
+@media(prefers-reduced-motion:reduce){
+  #museum .welcomers button,#museum .welcomers button::after{animation:none}
+  #museum .welcomers button.greeting{filter:drop-shadow(0 0 5px gold)}
+}

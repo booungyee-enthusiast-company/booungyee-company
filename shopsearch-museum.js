@@ -213,3 +213,12 @@ if (entrancePhoto) {
   if (entrancePhoto.complete) installOwlFlag(entrancePhoto);
   else entrancePhoto.addEventListener('load',()=>installOwlFlag(entrancePhoto),{once:true});
 }
+
+for (const greeter of document.querySelectorAll('.welcomers button')) {
+  let resetGreeting;
+  greeter.addEventListener('click', () => {
+    clearTimeout(resetGreeting);
+    greeter.classList.add('greeting');
+    resetGreeting = setTimeout(() => greeter.classList.remove('greeting'), 760);
+  });
+}
