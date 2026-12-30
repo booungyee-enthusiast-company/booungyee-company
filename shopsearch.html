@@ -15,8 +15,16 @@
 <link rel="stylesheet" href="shopsearch-museum.css?v=fieldtrip1">
 <script defer src="shopsearch-originals.js"></script>
 <script defer src="shopsearch-museum.js?v=fieldtrip1"></script>
+<style>
+#hall-toggle{position:fixed;right:14px;bottom:calc(12px + env(safe-area-inset-bottom));z-index:9;background:#174b40;color:#fffbe8;border:1px solid #fff9dc;border-radius:24px;font:700 14px/1.4 system-ui,sans-serif;padding:11px 16px;box-shadow:0 2px 9px #10291d40;cursor:pointer}
+#hall-toggle:focus-visible{outline:3px solid #f5ac2f;outline-offset:2px}
+.classroom footer{padding-bottom:66px}
+</style>
+<script defer src="shopsearch-hallway.js"></script>
 </head>
 <body class="classroom">
+<audio id="hallway" src="shopsearch-hallway.mp3" loop preload="auto"></audio>
+<button id="hall-toggle" type="button" aria-pressed="false" hidden>복도 소리 켜기</button>
 <header><div class="wrap bar">
 <a class="brand" href="shopsearch.html"><img src="shopsearch-icon.png" alt="" width="43" height="43">숍서치</a>
 <nav aria-label="숍서치 안내"><a href="shopsearch-privacy.html">개인정보 처리방침</a><a href="#updates">곧 업데이트 예정</a><a href="#plans">추후 업데이트 예정</a><a href="#prices">매점 가격표</a><a class="store-link" href="#museum">박물관</a></nav>
