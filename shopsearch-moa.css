@@ -2,35 +2,11 @@
   position:fixed;
   inset:0 auto auto 0;
   z-index:15;
-  width:clamp(48px,5vw,70px);
-  aspect-ratio:449/432;
+  width:clamp(68px,6vw,90px);
+  height:auto;
   pointer-events:none;
   user-select:none;
-  background:url(shopsearch-guide-moa.png) center/contain no-repeat;
   transform-origin:0 0;
-  will-change:transform;
+  filter:drop-shadow(0 2px 1px #183b3426);
 }
-#moa-chaser::before,#moa-chaser::after {
-  content:"";
-  position:absolute;
-  box-sizing:border-box;
-  background:#9be2b4;
-  border:2px solid #203b37;
-  border-radius:100px;
-  opacity:0;
-}
-#moa-chaser::before {
-  left:79%;top:71%;width:21%;height:10%;
-  transform-origin:0 50%;
-  transform:rotate(-31deg) scaleX(.2);
-  transition:transform .12s ease-out;
-}
-#moa-chaser::after {
-  left:89%;top:57%;width:18%;height:18%;
-  transform:scale(.3);
-  transition:transform .12s ease-out;
-}
-#moa-chaser.holding::before{opacity:1;transform:rotate(-31deg)}
-#moa-chaser.holding::after{opacity:1;transform:scale(1)}
 @media(prefers-reduced-motion:reduce){#moa-chaser{display:none}}
-#moa-chaser.holding::after{transform:translateY(var(--reach,0px))}

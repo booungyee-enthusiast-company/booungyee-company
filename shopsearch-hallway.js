@@ -64,13 +64,8 @@
       audio.pause();
       stopBell();
     }
-    try { localStorage.setItem('shopsearch.hallway.off', enable ? '0' : '1'); } catch {}
   });
-  let muted = false;
-  try { muted = localStorage.getItem('shopsearch.hallway.off') === '1'; } catch {}
-  if (!muted) {
-    document.addEventListener('click', firstGesture);
-    document.addEventListener('keydown', firstGesture);
-    play();
-  }
+  document.addEventListener('click', firstGesture);
+  document.addEventListener('keydown', firstGesture);
+  play();
 })();
